@@ -1,0 +1,542 @@
+{
+  "subway": {
+    "text": "지하철",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": 0.77,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "exit": {
+    "text": "출구",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "busstop": {
+    "text": "버스정류장",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "transfer": {
+    "text": "환승",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "platform": {
+    "text": "승강장",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "taxi": {
+    "text": "택시",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "parking": {
+    "text": "주차장",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "train_station": {
+    "text": "기차역",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "elevator": {
+    "text": "엘리베이터",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "emergency_exit": {
+    "text": "비상구",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "cafe": {
+    "text": "카페",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "restaurant": {
+    "text": "식당",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "coffee": {
+    "text": "커피",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "noodles": {
+    "text": "국수",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "snack_bar": {
+    "text": "분식",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "kimbap": {
+    "text": "김밥",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "bakery": {
+    "text": "빵집",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "chicken": {
+    "text": "치킨",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "drinks": {
+    "text": "음료",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "takeout": {
+    "text": "포장",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "shop": {
+    "text": "편의점",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "laundry": {
+    "text": "세탁소",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "mart": {
+    "text": "마트",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "market": {
+    "text": "시장",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "bookstore": {
+    "text": "서점",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "salon": {
+    "text": "미용실",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "bank": {
+    "text": "은행",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "atm": {
+    "text": "현금인출기",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "post_office": {
+    "text": "우체국",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "repair": {
+    "text": "수선",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "hotel": {
+    "text": "호텔",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "restroom": {
+    "text": "화장실",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "men": {
+    "text": "남자",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "women": {
+    "text": "여자",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "information": {
+    "text": "안내소",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "lobby": {
+    "text": "로비",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "baggage_storage": {
+    "text": "짐보관",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "reception": {
+    "text": "접수처",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "shower": {
+    "text": "샤워실",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "locker": {
+    "text": "보관함",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "pharmacy": {
+    "text": "약국",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "hospital": {
+    "text": "병원",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "clinic": {
+    "text": "의원",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "emergency_room": {
+    "text": "응급실",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "dentist": {
+    "text": "치과",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "eye_clinic": {
+    "text": "안과",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "skin_clinic": {
+    "text": "피부과",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "health_center": {
+    "text": "보건소",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "registration": {
+    "text": "접수",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "consultation": {
+    "text": "진료",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "entrance": {
+    "text": "입구",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "closed": {
+    "text": "휴무",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "open": {
+    "text": "영업중",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "hours": {
+    "text": "영업시간",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "no_entry": {
+    "text": "출입금지",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "no_smoking": {
+    "text": "금연",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "free_wifi": {
+    "text": "무료 와이파이",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "cashier": {
+    "text": "계산대",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "sold_out": {
+    "text": "매진",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "caution": {
+    "text": "주의",
+    "voice_id": "tc_63edf3df06ab09dfc77193fc",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  }
+}

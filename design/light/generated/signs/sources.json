@@ -1,0 +1,242 @@
+{
+  "subway": {
+    "source": "exec-74629d06-29dc-4bef-8b0c-1968f406b165.png",
+    "sceneIndex": 1
+  },
+  "exit": {
+    "source": "exec-419b19c9-1593-4edc-9237-5ec8f8a42576.png",
+    "sceneIndex": 2
+  },
+  "busstop": {
+    "source": "exec-aea2d0fd-9819-467e-bc39-156430af2be6.png",
+    "sceneIndex": 3
+  },
+  "transfer": {
+    "source": "exec-72b6a9a1-bbdb-49a2-9afb-6daecb473951.png",
+    "sceneIndex": 4
+  },
+  "platform": {
+    "source": "exec-c5ab191a-a7d2-4156-ab13-3f83ca8e1f5e.png",
+    "sceneIndex": 5
+  },
+  "taxi": {
+    "source": "exec-99241a70-262b-4e31-aa71-ac0b1cff61d8.png",
+    "sceneIndex": 6
+  },
+  "parking": {
+    "source": "exec-0647db7e-cf3a-40ab-adfa-dfa514e8b119.png",
+    "sceneIndex": 7
+  },
+  "train_station": {
+    "source": "exec-813d9fce-2a9c-4de7-9e12-b7d6e6898974.png",
+    "sceneIndex": 8
+  },
+  "elevator": {
+    "source": "exec-af330712-9aca-451d-a9e2-b7ea9e02c53b.png",
+    "sceneIndex": 9
+  },
+  "cafe": {
+    "source": "exec-6c636d10-7c47-46ce-b76f-d6a8fde67714.png",
+    "sceneIndex": 10
+  },
+  "emergency_exit": {
+    "source": "exec-e7a547be-32a7-435a-ac74-e72b2d50791a.png",
+    "sceneIndex": 11
+  },
+  "restaurant": {
+    "source": "exec-d5619bae-3632-40f2-aba9-80877d648d9d.png",
+    "sceneIndex": 12
+  },
+  "coffee": {
+    "source": "exec-18111abb-b118-43fb-85d2-e9f9f78d5b85.png",
+    "sceneIndex": 13
+  },
+  "noodles": {
+    "source": "exec-5978e1c1-5be5-4a6b-9601-3935b1b6bd07.png",
+    "sceneIndex": 14
+  },
+  "snack_bar": {
+    "source": "exec-9e2128b5-177d-4374-8c6b-7d5d63fb3f33.png",
+    "sceneIndex": 15
+  },
+  "kimbap": {
+    "source": "exec-0ab72ef7-a00e-412c-a052-a3a733006d0b.png",
+    "sceneIndex": 16
+  },
+  "shop": {
+    "source": "exec-92c20d74-cecd-4b83-b799-0e6809323971.png",
+    "sceneIndex": 17
+  },
+  "laundry": {
+    "source": "exec-f3987764-8438-476a-b319-6a1e8bae6e03.png",
+    "sceneIndex": 18
+  },
+  "bakery": {
+    "source": "exec-66773927-eedb-4e29-9084-5c8285c7c674.png",
+    "sceneIndex": 19
+  },
+  "mart": {
+    "source": "exec-0a91c177-eec1-4fba-b7ab-8d912d6f5341.png",
+    "sceneIndex": 20
+  },
+  "chicken": {
+    "source": "exec-b6ed8edb-2454-4d45-ac2e-baa8a5420bac.png",
+    "sceneIndex": 21
+  },
+  "market": {
+    "source": "exec-8a1e55d3-1193-43d4-a246-2c53f186e8ac.png",
+    "sceneIndex": 22
+  },
+  "drinks": {
+    "source": "exec-6e95c93b-5aa8-41c3-a82a-90ce53dfd9e1.png",
+    "sceneIndex": 23
+  },
+  "restroom": {
+    "source": "exec-f1f84d35-0a4a-4431-8585-cb7032b5f897.png",
+    "sceneIndex": 24
+  },
+  "bookstore": {
+    "source": "exec-5f4d84b4-cf63-4a47-9e2b-90ab9d6bfda0.png",
+    "sceneIndex": 25
+  },
+  "takeout": {
+    "source": "exec-5bbd5606-d128-4bc2-9b00-57becdbc4bd2.png",
+    "sceneIndex": 26
+  },
+  "men": {
+    "source": "exec-24322227-dd88-4038-9710-58ed1224b348.png",
+    "sceneIndex": 27
+  },
+  "women": {
+    "source": "exec-0401b7c7-208a-4245-893d-c571dcd97db4.png",
+    "sceneIndex": 28
+  },
+  "salon": {
+    "source": "exec-17e76229-6b2b-47a3-a507-848ce96e200f.png",
+    "sceneIndex": 29
+  },
+  "hotel": {
+    "source": "exec-c7cb75ee-ee9a-4759-84d0-dbc4c5b63957.png",
+    "sceneIndex": 30
+  },
+  "information": {
+    "source": "exec-77dd83cb-cb7f-4764-bb0e-79c166064244.png",
+    "sceneIndex": 31
+  },
+  "bank": {
+    "source": "exec-2bdaf825-cc13-412e-9559-568ad068c1bd.png",
+    "sceneIndex": 32
+  },
+  "lobby": {
+    "source": "exec-f7a51c5c-5001-46db-8275-1206b99beec9.png",
+    "sceneIndex": 33
+  },
+  "atm": {
+    "source": "exec-0fc82e32-699f-47e5-8e07-03885321a6c0.png",
+    "sceneIndex": 34
+  },
+  "pharmacy": {
+    "source": "exec-53fd33ef-6d79-4944-9359-36e09be4277f.png",
+    "sceneIndex": 35
+  },
+  "post_office": {
+    "source": "exec-3c3d4bbf-11bc-4d2f-b418-f8b27067b8f7.png",
+    "sceneIndex": 36
+  },
+  "hospital": {
+    "source": "exec-0b2a1f6b-a8e5-4d80-afe8-7791723675c2.png",
+    "sceneIndex": 37
+  },
+  "repair": {
+    "source": "exec-006222e1-02fa-44e2-b10e-fb27e66aba4e.png",
+    "sceneIndex": 38
+  },
+  "baggage_storage": {
+    "source": "exec-1d34c771-4ee5-49bf-9e5b-644be7470db9.png",
+    "sceneIndex": 39
+  },
+  "clinic": {
+    "source": "exec-133ad9b4-6a1a-4f26-ac6e-fcc8d5076bff.png",
+    "sceneIndex": 40
+  },
+  "reception": {
+    "source": "exec-78e5f58f-caba-42c8-8eba-c3d0cb924a32.png",
+    "sceneIndex": 41
+  },
+  "shower": {
+    "source": "exec-c430485a-1be7-4d03-bfd6-13a4b0c3504e.png",
+    "sceneIndex": 42
+  },
+  "emergency_room": {
+    "source": "exec-b92d82b0-d19a-4985-8231-f1b6df4bd0e3.png",
+    "sceneIndex": 43
+  },
+  "locker": {
+    "source": "exec-4af82018-7209-4132-b490-aa3dd8bd13a9.png",
+    "sceneIndex": 44
+  },
+  "entrance": {
+    "source": "exec-ccc3ec94-5d33-45a0-a60a-aab7542775b0.png",
+    "sceneIndex": 45
+  },
+  "dentist": {
+    "source": "exec-1ac4c8e4-cbf0-4a3b-b18c-aaa86f069d01.png",
+    "sceneIndex": 46
+  },
+  "closed": {
+    "source": "exec-0c773340-c46f-46cd-a384-44c50d5cefd4.png",
+    "sceneIndex": 47
+  },
+  "eye_clinic": {
+    "source": "exec-e5115d6f-8723-4168-8422-c69236e501c5.png",
+    "sceneIndex": 48
+  },
+  "open": {
+    "source": "exec-22ab7f79-678a-4dcd-8ee8-ccc74007f283.png",
+    "sceneIndex": 49
+  },
+  "skin_clinic": {
+    "source": "exec-71026885-f9c9-4e66-b3dd-51e3f0d1e23a.png",
+    "sceneIndex": 50
+  },
+  "hours": {
+    "source": "exec-0526ddca-a8e7-4fd9-a813-1164905c56fd.png",
+    "sceneIndex": 51
+  },
+  "health_center": {
+    "source": "exec-cd0d9cfd-050b-4cc9-8988-dde0dc12624d.png",
+    "sceneIndex": 52
+  },
+  "no_entry": {
+    "source": "exec-b799a7d8-459e-49fa-a575-9704d79726e2.png",
+    "sceneIndex": 53
+  },
+  "registration": {
+    "source": "exec-4b36712e-e93c-4e1f-9fde-893d89f20959.png",
+    "sceneIndex": 54
+  },
+  "no_smoking": {
+    "source": "exec-8cd7e691-89d5-4f94-a025-05e21ba446b2.png",
+    "sceneIndex": 55
+  },
+  "consultation": {
+    "source": "exec-7d566b14-b8b0-454a-9023-b48cabd34a92.png",
+    "sceneIndex": 56
+  },
+  "free_wifi": {
+    "source": "exec-b7f60df2-9f58-40ba-bcfe-74b2fc425aac.png",
+    "sceneIndex": 57
+  },
+  "cashier": {
+    "source": "exec-aa3550af-3a40-4c9b-bf11-550b8f1b09e4.png",
+    "sceneIndex": 58
+  },
+  "sold_out": {
+    "source": "exec-f56df6d3-5639-4592-9346-39606958a4ac.png",
+    "sceneIndex": 59
+  },
+  "caution": {
+    "source": "exec-9aae3718-2b0d-478d-a745-f74dd9b2f4fb.png",
+    "sceneIndex": 60
+  }
+}

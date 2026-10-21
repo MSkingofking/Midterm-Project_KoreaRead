@@ -1,0 +1,38 @@
+[
+  {
+    "key": "cafe",
+    "prompt": "A natural documentary-style photograph, straight-on front view of a cozy independent Korean cafe storefront on a quiet Seoul neighborhood street. Warm cream stucco, dark olive timber door, two small potted plants, soft sunny afternoon, real photographic grain. Main large rectangular ivory sign across top shows ONLY exact dark forest green Korean text \"카페\", very clear correct Hangul. Small separate sign in the glass below reads ONLY \"커피\". No romanization, no English, no other text, no logos, no people, no license plates. Both signs fully visible, image suitable for a mobile Korean sign reading lesson. Entire storefront framed, focal big sign around x0.25 y0.15 width0.50 height0.20. Landscape 4:3 composition. It is a photo asset, not a UI or illustration.",
+    "tool": "image_gen built-in",
+    "created": "2026-10-07"
+  },
+  {
+    "key": "restaurant",
+    "prompt": "Natural realistic photograph of a small Korean neighborhood noodle restaurant storefront, directly front-on, warm red brick, aged cream rectangular overhead sign with ONLY exact bold dark Korean word \"식당\". A smaller cream wooden standing board below contains ONLY the large word \"국수\". Both words correct, legible, no other text or brand logos. Green plants by doorway, warm late afternoon light, understated charming real street photography, no people or personal data. Entire storefront in frame with main sign near top center. Landscape 4:3 composition. No interface graphics.",
+    "tool": "image_gen built-in",
+    "created": "2026-10-07"
+  },
+  {
+    "key": "shop",
+    "prompt": "Photorealistic front-facing photograph of a modest Korean convenience shop entrance with teal blue metal framing, glass door with visible shelves behind, simple white overhead sign bearing ONLY exact very legible navy Korean word \"편의점\". No branding, no English, no other text, no people, no phone numbers, no plates. Daylight, everyday Korean street texture and slightly aged surfaces, simple clear centered sign, full storefront visible. Landscape 4:3 composition. Photo asset for Korean reading lesson, no UI.",
+    "tool": "image_gen built-in",
+    "created": "2026-10-07"
+  },
+  {
+    "key": "station",
+    "prompt": "Photorealistic straight-on photograph of the entrance to a Korean subway station, brushed pale stone wall and steel door railings. Two distinct rectangular wayfinding signs on wall fully visible: primary navy sign ONLY the Korean word \"지하철\" in white, secondary ivory sign ONLY Korean word \"출구\" in dark navy plus a right pointing arrow. Correct clear Hangul, no other words, no numbers, no brands, no people. Cool natural morning light, realistic photographic textures. Landscape 4:3 image, the two signs occupy the middle upper half, no UI.",
+    "tool": "image_gen built-in",
+    "created": "2026-10-07"
+  },
+  {
+    "key": "hotel",
+    "prompt": "Photorealistic straight-on photograph of a quiet small Korean hotel entrance. Tasteful beige plaster, wood door, a tall potted plant. A rectangular slate-blue main sign above the door reads ONLY exact large Korean \"호텔\" in ivory. A separate small ivory sign on the door reads ONLY exact Korean \"입구\" in dark lettering. Both texts clear and correct, no other text, no English, no brand, no people, no personal data. Soft morning light and subtle natural shadows. Landscape 4:3 composition with full entrance and signs visible. No UI.",
+    "tool": "image_gen built-in",
+    "created": "2026-10-07"
+  },
+  {
+    "key": "pharmacy",
+    "prompt": "Natural realistic front-on photograph of a small Korean neighborhood pharmacy storefront. Cream tiled wall, glazed door, traditional simple clean white rectangular overhead sign with ONLY exact large dark emerald Korean text \"약국\" and a small green cross symbol to its side. Clear correct Hangul, no English or other words, no brand, no people, no personal data. Warm sunlight, real Korean urban photographic textures, full storefront in landscape 4:3 composition. Photo asset only, no UI graphics.",
+    "tool": "image_gen built-in",
+    "created": "2026-10-07"
+  }
+]

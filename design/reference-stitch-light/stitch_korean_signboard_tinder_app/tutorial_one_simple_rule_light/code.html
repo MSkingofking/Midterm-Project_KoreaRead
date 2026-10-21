@@ -1,0 +1,299 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>One Simple Rule - SignLearn</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "on-tertiary": "#ffffff",
+          "on-primary": "#ffffff",
+          "content-primary": "#0F172A",
+          "on-tertiary-fixed": "#40000d",
+          "tertiary-container": "#d22348",
+          "surface-container-lowest": "#ffffff",
+          "inverse-surface": "#213145",
+          "surface-card": "#FFFFFF",
+          "on-secondary": "#ffffff",
+          "error-container": "#ffdad6",
+          "on-surface": "#0b1c30",
+          "surface-container-low": "#eff4ff",
+          "tertiary-fixed": "#ffdadb",
+          "outline": "#737686",
+          "secondary-fixed-dim": "#4edea3",
+          "primary-container": "#2563eb",
+          "outline-variant": "#c3c6d7",
+          "inverse-on-surface": "#eaf1ff",
+          "on-surface-variant": "#434655",
+          "error": "#ba1a1a",
+          "surface-dim": "#cbdbf5",
+          "surface-container-high": "#E2E8F0",
+          "on-error": "#ffffff",
+          "on-tertiary-fixed-variant": "#92002a",
+          "background": "#f8f9ff",
+          "secondary-fixed": "#6ffbbe",
+          "tertiary-fixed-dim": "#ffb2b7",
+          "on-primary-fixed-variant": "#003ea8",
+          "surface-container-highest": "#d3e4fe",
+          "accent-rose-subtle": "#FFF1F2",
+          "on-secondary-fixed": "#002113",
+          "content-secondary": "#475569",
+          "on-error-container": "#93000a",
+          "surface-container": "#e5eeff",
+          "secondary": "#006c49",
+          "surface-canvas": "#F8FAFC",
+          "primary-fixed-dim": "#b4c5ff",
+          "content-muted": "#94A3B8",
+          "on-background": "#0b1c30",
+          "secondary-container": "#6cf8bb",
+          "on-primary-container": "#eeefff",
+          "surface": "#f8f9ff",
+          "surface-container-subtle": "#F1F5F9",
+          "on-tertiary-container": "#ffecec",
+          "on-secondary-container": "#00714d",
+          "accent-emerald-subtle": "#ECFDF5",
+          "surface-tint": "#0053db",
+          "on-secondary-fixed-variant": "#005236",
+          "primary-fixed": "#dbe1ff",
+          "accent-blue-subtle": "#EFF6FF",
+          "on-primary-fixed": "#00174b",
+          "primary": "#004ac6",
+          "tertiary": "#ad0033",
+          "inverse-primary": "#b4c5ff",
+          "surface-bright": "#f8f9ff",
+          "surface-variant": "#d3e4fe"
+        },
+        "borderRadius": {
+          "DEFAULT": "1rem",
+          "lg": "2rem",
+          "xl": "3rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-sm": "0.5rem",
+          "space-lg": "1.25rem",
+          "gutter-sm": "0.75rem",
+          "space-xl": "2rem",
+          "margin-mobile": "1rem",
+          "space-md": "0.875rem",
+          "space-xs": "0.25rem",
+          "gutter": "1rem",
+          "margin": "1.25rem"
+        },
+        "fontFamily": {
+          "headline-lg-mobile": [
+            "Inter"
+          ],
+          "label-sm": [
+            "Inter"
+          ],
+          "label-lg": [
+            "Inter"
+          ],
+          "headline-lg": [
+            "Inter"
+          ],
+          "display-xl": [
+            "Inter"
+          ],
+          "body-sm": [
+            "Inter"
+          ],
+          "hangul-display": [
+            "Inter"
+          ],
+          "label-md": [
+            "Inter"
+          ],
+          "body-lg": [
+            "Inter"
+          ],
+          "headline-md": [
+            "Inter"
+          ],
+          "body-md": [
+            "Inter"
+          ]
+        },
+        "fontSize": {
+          "headline-lg-mobile": [
+            "24px",
+            {
+              "lineHeight": "32px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "700"
+            }
+          ],
+          "label-sm": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.05em",
+              "fontWeight": "700"
+            }
+          ],
+          "label-lg": [
+            "16px",
+            {
+              "lineHeight": "22px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-lg": [
+            "28px",
+            {
+              "lineHeight": "36px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "700"
+            }
+          ],
+          "display-xl": [
+            "36px",
+            {
+              "lineHeight": "44px",
+              "letterSpacing": "-0.03em",
+              "fontWeight": "800"
+            }
+          ],
+          "body-sm": [
+            "13px",
+            {
+              "lineHeight": "18px",
+              "fontWeight": "400"
+            }
+          ],
+          "hangul-display": [
+            "32px",
+            {
+              "lineHeight": "40px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "800"
+            }
+          ],
+          "label-md": [
+            "13px",
+            {
+              "lineHeight": "16px",
+              "fontWeight": "600"
+            }
+          ],
+          "body-lg": [
+            "17px",
+            {
+              "lineHeight": "26px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-md": [
+            "20px",
+            {
+              "lineHeight": "28px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "700"
+            }
+          ],
+          "body-md": [
+            "15px",
+            {
+              "lineHeight": "22px",
+              "fontWeight": "400"
+            }
+          ]
+        }
+      },
+    },
+  }
+</script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-content-primary antialiased min-h-screen flex items-center justify-center p-0 sm:p-4 selection:bg-primary-container selection:text-white">
+<!-- Mobile Simulator Frame -->
+<main class="w-full max-w-[412px] h-[884px] sm:h-[844px] bg-background flex flex-col justify-between relative overflow-hidden shadow-2xl sm:rounded-[40px] border border-slate-200/80">
+<!-- Top Status Bar & TopAppBar Anchor -->
+<header class="fixed top-0 left-0 right-0 z-50 flex justify-between items-center px-4 pt-3 pb-2 w-full max-w-md mx-auto bg-transparent">
+<!-- Shared Component: TopAppBar Leading Icon (Close / Dismiss) -->
+<button aria-label="Close" class="w-10 h-10 rounded-full flex items-center justify-center text-content-primary hover:bg-slate-200/50 transition-colors active:scale-95" type="button">
+<span class="material-symbols-outlined text-[24px]">close</span>
+</button>
+<!-- Step Counter Indicator / Progress Trailing Action -->
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-card shadow-sm border border-slate-200/60">
+<span class="font-label-sm text-label-sm text-content-muted uppercase tracking-wider font-semibold">Step</span>
+<span class="font-label-md text-label-md text-primary-container font-bold">7/23</span>
+</div>
+</header>
+<!-- Main Content Container: Clean Onboarding Rule Area -->
+<section class="flex-1 flex flex-col justify-between px-6 pt-24 pb-8 z-10 overflow-y-auto">
+<!-- Interactive Swipe Cue Demonstration Graphic -->
+<div class="w-full flex-1 flex flex-col items-center justify-center py-6">
+<div class="relative w-full max-w-[300px] flex items-center justify-between px-2">
+<!-- Don't Know / Swipe Left Group -->
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-rose-500 animate-pulse text-[22px]">west</span>
+<div class="flex items-center justify-center text-rose-600 transition-transform hover:scale-105 active:scale-95"><span class="material-symbols-outlined text-[36px] font-bold">close</span></div>
+</div>
+<!-- Divider Dots / Motion Path -->
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+</div>
+<!-- Mastered / Swipe Right Group -->
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center text-emerald-600 transition-transform hover:scale-105 active:scale-95"><span class="material-symbols-outlined text-[36px] font-bold">check</span></div>
+<span class="material-symbols-outlined text-emerald-600 animate-pulse text-[22px]">east</span>
+</div>
+</div>
+<!-- Mini Visual Pill Label Hints -->
+<div class="w-full max-w-[300px] flex items-center justify-between px-2 mt-4">
+<span class="font-label-sm text-label-sm text-rose-600 font-semibold tracking-wide">Swipe Left</span>
+<span class="font-label-sm text-label-sm text-emerald-700 font-semibold tracking-wide">Swipe Right</span>
+</div>
+</div>
+<!-- Instruction Headline & Narrative Details -->
+<div class="w-full space-y-4 my-auto">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-100 text-emerald-700 text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-[15px]">psychology</span>
+<span class="font-semibold">Core Mechanic</span>
+</div>
+<h1 class="font-display-xl text-display-xl text-content-primary tracking-tight font-extrabold">
+          One simple rule
+        </h1>
+<div class="space-y-3">
+<p class="font-body-lg text-body-lg text-content-secondary leading-relaxed">
+            Swipe right only if you can read the sign <span class="font-bold text-primary-container">and</span> know what it means.
+          </p>
+<p class="font-body-md text-body-md text-content-muted leading-relaxed">
+            Signs you don't know will keep coming back until they stick.
+          </p>
+</div>
+</div>
+<!-- Bottom Ergonomic Zone: Pagination Dots & Action Button -->
+<footer class="w-full pt-8 pb-2 space-y-6">
+<!-- Pagination Dots (3 Dots, Last Active) -->
+<div aria-label="Progress dots" class="flex items-center justify-center gap-2" role="tablist">
+<span class="w-2 h-2 rounded-full bg-slate-300 transition-all"></span>
+<span class="w-2 h-2 rounded-full bg-slate-300 transition-all"></span>
+<span class="w-6 h-2 rounded-full bg-primary-container transition-all"></span>
+</div>
+<!-- Primary CTA Trigger -->
+<button class="w-full h-[52px] rounded-full bg-primary-container text-white font-label-lg text-label-lg font-semibold flex items-center justify-center shadow-lg shadow-blue-500/25 hover:bg-blue-600 active:scale-[0.98] transition-all duration-150" type="button">
+          Start learning
+        </button>
+<!-- Home Bar Safety Spacer -->
+<div class="w-32 h-1 bg-slate-300 rounded-full mx-auto mt-2"></div>
+</footer>
+</section>
+</main>
+
+
+</body></html>

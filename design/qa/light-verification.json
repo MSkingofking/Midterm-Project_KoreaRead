@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "checkedAt": "2026-10-21T03:15:16.123Z",
+  "checks": [
+    "Six 10-card decks with only Transport free",
+    "My Signs shows free cards and excludes locked cards",
+    "Purchasing a deck adds only its cards to My Signs",
+    "Hero shows and resumes the last played deck after reload",
+    "Completed decks remain freely replayable",
+    "Demo credit refill and purchased-card visibility",
+    "Settings voice selection persists; reset keeps unlocks; mobile frame and offline assets",
+    "First card swipes left to next; right swipe returns to previous",
+    "Buttons stay silent; result chime starts immediately at higher volume"
+  ],
+  "errors": [],
+  "requests": []
+}

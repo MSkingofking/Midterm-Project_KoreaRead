@@ -1,0 +1,12 @@
+[
+  {"id":"cafe","text":"카페","meaning":"Cafe","description":"A place to have coffee and other drinks.","category":"food_drink","photo":"cafe","region":[0.393,0.103,0.235,0.143]},
+  {"id":"restaurant","text":"식당","meaning":"Restaurant","description":"A place where you can buy and eat a meal.","category":"food_drink","photo":"restaurant","region":[0.352,0.073,0.293,0.172]},
+  {"id":"shop","text":"편의점","meaning":"Convenience store","description":"A small shop selling snacks, drinks, and everyday essentials.","category":"shopping_daily","photo":"shop","region":[0.368,0.09,0.338,0.148]},
+  {"id":"subway","text":"지하철","meaning":"Subway","description":"A city train system. This sign points out a subway facility.","category":"transport","photo":"station","region":[0.169,0.224,0.321,0.143]},
+  {"id":"hotel","text":"호텔","meaning":"Hotel","description":"A place where visitors can pay to stay overnight.","category":"stays_facilities","photo":"hotel","region":[0.404,0.067,0.211,0.132]},
+  {"id":"pharmacy","text":"약국","meaning":"Pharmacy","description":"A shop that sells medicine.","category":"health_services","photo":"pharmacy","region":[0.35,0.082,0.27,0.154]},
+  {"id":"entrance","text":"입구","meaning":"Entrance","description":"The way into a building or a place.","category":"notices","photo":"hotel","region":[0.482,0.495,0.042,0.038]},
+  {"id":"exit","text":"출구","meaning":"Exit","description":"The way out of a building or a place.","category":"transport","photo":"station","region":[0.608,0.253,0.18,0.105]},
+  {"id":"coffee","text":"커피","meaning":"Coffee","description":"A drink made from coffee beans. On this cafe sign, it tells you what is sold inside.","category":"food_drink","photo":"cafe","region":[0.51,0.497,0.043,0.033]},
+  {"id":"noodles","text":"국수","meaning":"Noodles","description":"A noodle dish. On this restaurant sign, it tells you what is served inside.","category":"food_drink","photo":"restaurant","region":[0.696,0.653,0.069,0.173]}
+]

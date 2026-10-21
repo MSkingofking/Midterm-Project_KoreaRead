@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Settings - Street Sign Korean</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary": "#ffffff",
+            "content-muted": "#94A3B8",
+            "inverse-on-surface": "#eaf1ff",
+            "primary-container": "#2563eb",
+            "tertiary": "#ad0033",
+            "on-surface": "#0b1c30",
+            "on-tertiary-fixed": "#40000d",
+            "surface-container-lowest": "#ffffff",
+            "surface-tint": "#0053db",
+            "surface-container-high": "#dce9ff",
+            "surface-container-low": "#f8fafc",
+            "primary-fixed-dim": "#b4c5ff",
+            "surface-dim": "#cbdbf5",
+            "on-tertiary": "#ffffff",
+            "on-primary-container": "#eeefff",
+            "tertiary-container": "#d22348",
+            "tertiary-fixed-dim": "#ffb2b7",
+            "secondary-fixed": "#6ffbbe",
+            "on-primary-fixed": "#00174b",
+            "primary": "#004ac6",
+            "inverse-primary": "#b4c5ff",
+            "on-tertiary-container": "#ffecec",
+            "on-surface-variant": "#475569",
+            "outline": "#737686",
+            "surface-container-highest": "#e2e8f0",
+            "on-secondary-container": "#00714d",
+            "inverse-surface": "#213145",
+            "surface-container": "#f1f5f9",
+            "surface": "#f8f9ff",
+            "on-background": "#0b1c30",
+            "surface-bright": "#ffffff",
+            "primary-fixed": "#dbe1ff",
+            "on-error-container": "#93000a",
+            "on-primary": "#ffffff",
+            "error-container": "#ffdad6",
+            "outline-variant": "#e2e8f0",
+            "error": "#ba1a1a",
+            "tertiary-fixed": "#ffdadb",
+            "on-error": "#ffffff",
+            "background": "#f8f9fc",
+            "secondary-container": "#10b981",
+            "secondary": "#059669"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "1.5rem",
+            "xl": "2rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "margin": "1.25rem",
+            "space-xl": "1.75rem",
+            "space-sm": "0.5rem",
+            "space-md": "0.875rem",
+            "space-lg": "1.25rem"
+          },
+          "fontFamily": {
+            "label-md": ["Inter"],
+            "hangul-display": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "headline-sm": ["Inter"],
+            "headline-lg": ["Inter"],
+            "headline-xl": ["Inter"],
+            "body-sm": ["Inter"]
+          },
+          "fontSize": {
+            "label-md": ["13px", { "lineHeight": "16px", "fontWeight": "600" }],
+            "hangul-display": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+            "body-lg": ["17px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "700" }],
+            "body-md": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "label-lg": ["16px", { "lineHeight": "20px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-lg": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 antialiased flex justify-center min-h-screen selection:bg-blue-600 selection:text-white">
+<!-- Mobile Frame Container simulating Android Viewport -->
+<div class="w-full max-w-md bg-[#f8f9fc] min-h-screen flex flex-col relative pb-32">
+<!-- Android Material 3 Status Bar -->
+<div class="w-full pt-3 px-6 pb-2 flex justify-between items-center text-slate-500 font-label-md text-label-md select-none">
+<div class="flex items-center gap-1 font-semibold tracking-tight text-slate-800">
+<span>09:41</span>
+</div>
+<div class="flex items-center gap-2 text-slate-700">
+<span class="material-symbols-outlined text-[17px]">signal_cellular_alt</span>
+<span class="material-symbols-outlined text-[17px]">wifi</span>
+<div class="flex items-center gap-1">
+<span class="font-label-sm text-label-sm text-slate-600 font-semibold">88%</span>
+<span class="material-symbols-outlined text-[19px] rotate-90">battery_full</span>
+</div>
+</div>
+</div>
+<!-- Android M3 TopAppBar (headline left-aligned, standard M3 typography) -->
+<header class="w-full px-5 pt-3 pb-2 flex justify-between items-center bg-[#f8f9fc]">
+<div class="flex items-center gap-3">
+<h1 class="text-headline-xl font-headline-xl font-extrabold text-slate-900 tracking-tight">Settings</h1>
+</div>
+<div class="flex items-center gap-1">
+<button aria-label="Search settings" class="w-10 h-10 rounded-full flex items-center justify-center text-slate-600 hover:bg-slate-200/60 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-2xl">search</span>
+</button>
+<button aria-label="More options" class="w-10 h-10 rounded-full flex items-center justify-center text-slate-600 hover:bg-slate-200/60 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-2xl">more_vert</span>
+</button>
+</div>
+</header>
+<!-- Scrollable Settings Container -->
+<main class="flex-1 px-4 py-2 space-y-6">
+<!-- SECTION 1: LEARNING -->
+<section class="space-y-2">
+<h2 class="px-3 text-label-sm font-label-sm text-blue-600 tracking-wider uppercase font-bold">LEARNING</h2>
+<div class="bg-white rounded-[24px] border border-slate-200/70 overflow-hidden divide-y divide-slate-100 shadow-sm">
+<!-- Auto-play audio -->
+<div class="p-4 flex items-center justify-between gap-4 hover:bg-slate-50/80 transition-colors">
+<div class="flex items-start gap-3.5">
+<div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-blue-600 text-2xl">volume_up</span>
+</div>
+<div>
+<p class="font-body-md text-body-md font-semibold text-slate-900">Auto-play audio</p>
+<p class="font-body-sm text-body-sm text-slate-500">Plays the word when you reveal an answer.</p>
+</div>
+</div>
+<!-- M3 Switch active -->
+<button aria-checked="true" class="relative inline-flex h-8 w-14 shrink-0 cursor-pointer rounded-full p-1 transition-colors duration-200 ease-in-out bg-blue-600 focus:outline-none shadow-inner" role="switch">
+<span class="translate-x-6 inline-block h-6 w-6 transform rounded-full bg-white shadow-md flex items-center justify-center transition duration-200 ease-in-out">
+<span class="material-symbols-outlined text-blue-600 text-sm font-bold">check</span>
+</span>
+</button>
+</div>
+<!-- Show romanization -->
+<div class="p-4 flex items-center justify-between gap-4 hover:bg-slate-50/80 transition-colors">
+<div class="flex items-start gap-3.5">
+<div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-blue-600 text-2xl">translate</span>
+</div>
+<div>
+<p class="font-body-md text-body-md font-semibold text-slate-900">Show romanization</p>
+<p class="font-body-sm text-body-sm text-slate-500">Shows how each word sounds in English letters.</p>
+</div>
+</div>
+<!-- M3 Switch active -->
+<button aria-checked="true" class="relative inline-flex h-8 w-14 shrink-0 cursor-pointer rounded-full p-1 transition-colors duration-200 ease-in-out bg-blue-600 focus:outline-none shadow-inner" role="switch">
+<span class="translate-x-6 inline-block h-6 w-6 transform rounded-full bg-white shadow-md flex items-center justify-center transition duration-200 ease-in-out">
+<span class="material-symbols-outlined text-blue-600 text-sm font-bold">check</span>
+</span>
+</button>
+</div>
+<!-- Haptics -->
+<div class="p-4 flex items-center justify-between gap-4 hover:bg-slate-50/80 transition-colors">
+<div class="flex items-start gap-3.5">
+<div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-blue-600 text-2xl">vibration</span>
+</div>
+<div>
+<p class="font-body-md text-body-md font-semibold text-slate-900">Haptics</p>
+<p class="font-body-sm text-body-sm text-slate-500">Tactile feedback on swipe actions.</p>
+</div>
+</div>
+<!-- M3 Switch active -->
+<button aria-checked="true" class="relative inline-flex h-8 w-14 shrink-0 cursor-pointer rounded-full p-1 transition-colors duration-200 ease-in-out bg-blue-600 focus:outline-none shadow-inner" role="switch">
+<span class="translate-x-6 inline-block h-6 w-6 transform rounded-full bg-white shadow-md flex items-center justify-center transition duration-200 ease-in-out">
+<span class="material-symbols-outlined text-blue-600 text-sm font-bold">check</span>
+</span>
+</button>
+</div>
+</div>
+</section>
+<!-- SECTION 2: PURCHASE & PRO -->
+<section class="space-y-2">
+<h2 class="px-3 text-label-sm font-label-sm text-blue-600 tracking-wider uppercase font-bold">PURCHASE &amp; PRO</h2>
+<div class="bg-white rounded-[24px] border border-slate-200/70 overflow-hidden divide-y divide-slate-100 shadow-sm">
+<!-- Unlock signs -->
+<div class="p-4 flex items-center justify-between gap-4 hover:bg-slate-50/80 transition-colors">
+<div class="flex items-start gap-3.5">
+<div class="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-emerald-600 text-2xl">storefront</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<p class="font-body-md text-body-md font-semibold text-slate-900">Unlock all 48 signs</p>
+<span class="bg-emerald-100 text-emerald-800 font-label-sm text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">POPULAR</span>
+</div>
+<p class="font-body-sm text-body-sm text-slate-500">Permanent access to all Seoul street decks.</p>
+</div>
+</div>
+<!-- Price pill / M3 Tonal Button -->
+<button class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-1.5 rounded-full font-label-md text-label-md font-bold shadow-sm active:scale-95 transition-transform">
+              $0.99
+            </button>
+</div>
+<!-- Restore purchase -->
+<div class="px-4 py-3.5 flex items-center justify-between hover:bg-slate-50/80 transition-colors cursor-pointer active:bg-slate-100">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-blue-600 text-xl">restore</span>
+</div>
+<span class="font-body-md text-body-md text-blue-600 font-semibold">Restore purchase</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-lg">chevron_right</span>
+</div>
+</div>
+</section>
+<!-- SECTION 3: PRIVACY & DATA -->
+<section class="space-y-2">
+<h2 class="px-3 text-label-sm font-label-sm text-blue-600 tracking-wider uppercase font-bold">PRIVACY &amp; DATA</h2>
+<div class="bg-white rounded-[24px] border border-slate-200/70 overflow-hidden divide-y divide-slate-100 shadow-sm">
+<!-- Share anonymous usage data -->
+<div class="p-4 flex items-center justify-between gap-4 hover:bg-slate-50/80 transition-colors">
+<div class="flex items-start gap-3.5">
+<div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-slate-600 text-2xl">shield</span>
+</div>
+<div>
+<p class="font-body-md text-body-md font-semibold text-slate-900">Share anonymous usage data</p>
+<p class="font-body-sm text-body-sm text-slate-500">Helps us improve the app. Never includes personal info.</p>
+</div>
+</div>
+<!-- M3 Switch active -->
+<button aria-checked="true" class="relative inline-flex h-8 w-14 shrink-0 cursor-pointer rounded-full p-1 transition-colors duration-200 ease-in-out bg-blue-600 focus:outline-none shadow-inner" role="switch">
+<span class="translate-x-6 inline-block h-6 w-6 transform rounded-full bg-white shadow-md flex items-center justify-center transition duration-200 ease-in-out">
+<span class="material-symbols-outlined text-blue-600 text-sm font-bold">check</span>
+</span>
+</button>
+</div>
+<!-- Reset progress (danger action) -->
+<div class="p-4 flex items-center justify-between hover:bg-red-50/40 transition-colors cursor-pointer active:bg-red-50 group">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-full bg-red-50 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-rose-600 text-2xl">delete_forever</span>
+</div>
+<div>
+<p class="font-body-md text-body-md font-semibold text-rose-600 group-hover:underline">Reset progress</p>
+<p class="font-body-sm text-body-sm text-slate-500">Clear all mastered and bookmark sign records</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-rose-400 text-lg">warning</span>
+</div>
+</div>
+</section>
+<!-- SECTION 4: SUPPORT & ABOUT -->
+<section class="space-y-2">
+<h2 class="px-3 text-label-sm font-label-sm text-blue-600 tracking-wider uppercase font-bold">SUPPORT &amp; ABOUT</h2>
+<div class="bg-white rounded-[24px] border border-slate-200/70 overflow-hidden divide-y divide-slate-100 shadow-sm">
+<!-- Send feedback -->
+<div class="px-4 py-3.5 flex items-center justify-between hover:bg-slate-50/80 transition-colors cursor-pointer active:bg-slate-100">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-slate-600 text-xl">chat_bubble_outline</span>
+</div>
+<span class="font-body-md text-body-md font-medium text-slate-800">Send feedback</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-lg">chevron_right</span>
+</div>
+<!-- App Version -->
+<div class="px-4 py-3.5 flex items-center justify-between">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-slate-600 text-xl">info</span>
+</div>
+<span class="font-body-md text-body-md font-medium text-slate-800">App Version</span>
+</div>
+<span class="font-body-sm text-body-sm text-slate-500 font-medium">v1.2.0 (Build 24)</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Android M3 Bottom Navigation Bar -->
+<div class="fixed bottom-4 inset-x-0 max-w-md mx-auto px-4 z-50">
+<nav class="w-full flex justify-around items-center px-3 py-2 bg-white/95 backdrop-blur-xl border border-slate-200/80 rounded-[32px] shadow-[0_10px_25px_-5px_rgba(0,0,0,0.08),0_8px_10px_-6px_rgba(0,0,0,0.04)]">
+<!-- Learn (Inactive) -->
+<a class="flex flex-col items-center justify-center gap-1 text-slate-500 hover:text-blue-600 transition-colors duration-200 active:scale-95 py-1 px-4" href="#">
+<span class="material-symbols-outlined text-2xl">style</span>
+<span class="text-label-sm font-label-sm font-medium">Learn</span>
+</a>
+<!-- My Signs (Inactive) -->
+<a class="flex flex-col items-center justify-center gap-1 text-slate-500 hover:text-blue-600 transition-colors duration-200 active:scale-95 py-1 px-4" href="#">
+<span class="material-symbols-outlined text-2xl">bookmark</span>
+<span class="text-label-sm font-label-sm font-medium">My Signs</span>
+</a>
+<!-- Settings (Active Match with M3 active indicator pill) -->
+<a class="flex flex-col items-center justify-center gap-1 text-blue-700 font-bold active:scale-95 py-1 px-3" href="#">
+<div class="px-5 py-1 bg-blue-100 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl text-blue-700 font-bold" style="font-variation-settings: 'FILL' 1;">settings</span>
+</div>
+<span class="text-label-sm font-label-sm">Settings</span>
+</a>
+</nav>
+</div>
+<!-- Android Gesture Navigation Bar indicator -->
+<div class="fixed bottom-1 inset-x-0 max-w-md mx-auto flex justify-center pointer-events-none z-50">
+<div class="w-32 h-1 bg-slate-300 rounded-full"></div>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Korean Sign Flashcards - Review</title>
+<!-- Material Symbols Outlined font -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Inter font -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-container": "#00311f",
+            "tertiary-fixed-dim": "#ffb3ad",
+            "on-error-container": "#ffdad6",
+            "inverse-primary": "#0053db",
+            "on-primary-fixed-variant": "#003ea8",
+            "error": "#ffb4ab",
+            "primary-fixed": "#dbe1ff",
+            "primary-container": "#2563eb",
+            "secondary-container": "#00a572",
+            "surface-container-lowest": "#060e20",
+            "secondary-fixed-dim": "#4edea3",
+            "primary": "#b4c5ff",
+            "inverse-surface": "#dae2fd",
+            "surface-container": "#171f33",
+            "on-secondary-fixed": "#002113",
+            "on-secondary": "#003824",
+            "on-tertiary": "#68000a",
+            "error-container": "#93000a",
+            "on-error": "#690005",
+            "surface-bright": "#31394d",
+            "on-primary-fixed": "#00174b",
+            "tertiary-fixed": "#ffdad7",
+            "tertiary": "#ffb3ad",
+            "inverse-on-surface": "#283044",
+            "secondary-fixed": "#6ffbbe",
+            "on-tertiary-fixed": "#410004",
+            "outline-variant": "#434655",
+            "on-tertiary-fixed-variant": "#930013",
+            "surface-container-high": "#222a3d",
+            "on-primary-container": "#eeefff",
+            "surface": "#0b1326",
+            "on-primary": "#002a78",
+            "on-secondary-fixed-variant": "#005236",
+            "background": "#0b1326",
+            "tertiary-container": "#cf2c30",
+            "outline": "#8d90a0",
+            "on-tertiary-container": "#ffecea",
+            "surface-variant": "#2d3449",
+            "on-background": "#dae2fd",
+            "on-surface": "#dae2fd",
+            "primary-fixed-dim": "#b4c5ff",
+            "surface-container-low": "#131b2e",
+            "surface-tint": "#b4c5ff",
+            "surface-container-highest": "#2d3449",
+            "secondary": "#4edea3",
+            "surface-dim": "#0b1326",
+            "on-surface-variant": "#c3c6d7"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "1.75rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.25rem",
+            "gutter": "1rem",
+            "space-md": "0.875rem",
+            "margin": "1.25rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "hangul-display": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-xl": ["Inter"],
+            "headline-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-sm": ["Inter"]
+          },
+          "fontSize": {
+            "body-lg": ["17px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-md": ["13px", { "lineHeight": "16px", "fontWeight": "600" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "hangul-display": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+            "label-lg": ["16px", { "lineHeight": "20px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "700" }],
+            "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+            "headline-lg": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface antialiased font-body-md select-none min-h-screen flex justify-center items-center overflow-hidden">
+<!-- Mobile Screen Frame Constraint -->
+<main class="relative w-full max-w-md h-screen max-h-[880px] bg-background shadow-2xl overflow-hidden flex flex-col justify-between">
+<!-- IMMERSIVE BACKGROUND: Flashcard Sign Photo (Korean Restroom / Metro Context) -->
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover brightness-[0.4] filter blur-[1px] transform scale-105" data-alt="A moody, high-contrast close-up shot of an authentic Korean urban restroom door sign with a blue silhouette pictogram and clear bold Hangul typography text mounted on dark wooden paneling. The lighting is subtle and atmospheric with realistic shadows and tactile depth, capturing the urban ambiance of modern Seoul city." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmXIa3WhXR3RWcgCdzdqPDXBOK9F32FY6Uq_Fw_ommzb6qIMtIph_iyGw98UqT11JUnI05ZarksjuAhK3hlso7BqQjstDEFyevcfErXRK6oQ4KPHIuQcfhYOpmv4Zwvri57lELMSqQf-F-0Z8VVrYKR51eZwkuX6xaA75D-Bhqwk_chKqw1bK4RHXvfAJIk1zu2wMdSwvCNB8xl5zE86yeQz_JDl8OYw5ImeFrUGDScTU9gTzUAwYUCQ"/>
+<!-- Atmospheric Gradient Scrim -->
+<div class="absolute inset-0 bg-gradient-to-b from-background/90 via-background/40 to-background/95"></div>
+</div>
+<!-- TopAppBar (Shared Component Implementation) -->
+<header class="fixed top-0 left-0 right-0 z-50 flex justify-between items-center px-4 pt-3 pb-2 w-full max-w-md mx-auto bg-transparent">
+<!-- Leading Icon: close -->
+<button aria-label="Close" class="w-9 h-9 flex items-center justify-center rounded-full text-on-surface hover:opacity-80 transition-opacity active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-[22px]" data-icon="close">close</span>
+</button>
+<!-- Center Progress Indicator Segment & Headline -->
+<div class="flex-1 px-4 flex flex-col items-center">
+<!-- Slim Segmented Progress Bar -->
+<div class="w-full max-w-[140px] h-1 bg-surface-variant/80 rounded-full overflow-hidden mb-1">
+<div class="h-full bg-primary-fixed w-[30%] rounded-full"></div>
+</div>
+<span class="text-label-md font-label-md font-semibold text-on-surface">Continue</span>
+</div>
+<!-- Trailing Action: 7/23 step counter -->
+<div class="flex items-center">
+<span class="text-label-md font-label-md font-semibold text-outline">7/23</span>
+</div>
+</header>
+<!-- Contextual HUD: Counter Badges Pill Row -->
+<section aria-label="Session Counters" class="relative z-10 pt-16 px-5 flex justify-between items-center">
+<!-- Don't Know Counter Pill -->
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-container/90 text-on-tertiary-container border border-error/20 shadow-sm backdrop-blur-sm">
+<span class="material-symbols-outlined text-[15px]" data-icon="close">close</span>
+<span class="text-label-md font-label-md font-bold">3</span>
+</div>
+<!-- Center Ambient Deck Indicator -->
+<span class="text-label-sm font-label-sm uppercase tracking-wider text-outline px-2 py-0.5 rounded-full bg-surface-container/60 backdrop-blur-md">
+        Seoul Metro Signs
+      </span>
+<!-- Know Counter Pill -->
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container/90 text-on-secondary-container border border-secondary/20 shadow-sm backdrop-blur-sm">
+<span class="material-symbols-outlined text-[15px]" data-icon="check">check</span>
+<span class="text-label-md font-label-md font-bold">3</span>
+</div>
+</section>
+<!-- Card Focal Backdrop Content (Visible behind bottom sheet) -->
+<div class="relative z-10 flex-1 flex flex-col items-center justify-center -mt-8 px-6 text-center pointer-events-none">
+<div class="w-48 h-56 rounded-xl border border-outline-variant/30 bg-surface-container-high/40 backdrop-blur-md p-4 flex flex-col items-center justify-center shadow-2xl">
+<div class="w-16 h-16 rounded-full bg-primary-container/30 flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-primary text-[36px]" data-icon="directions_subway">directions_subway</span>
+</div>
+<span class="text-headline-sm font-headline-sm text-on-surface">지하철</span>
+<span class="text-label-md font-label-md text-outline mt-1">Tap to see breakdown</span>
+</div>
+</div>
+<!-- Backdrop Dimmer Overlay for Modal Sheet -->
+<div class="absolute inset-0 bg-surface-container-lowest/60 backdrop-blur-[2px] z-20 pointer-events-auto"></div>
+<!-- Level 3: Vocabulary Breakdown Bottom Sheet Modal -->
+<section aria-label="Vocabulary Breakdown" class="relative z-30 w-full bg-surface-container-lowest text-on-surface rounded-t-[28px] border-t border-outline-variant/20 px-5 pt-3 pb-8 shadow-[0_-8px_30px_rgba(6,14,32,0.65)] flex flex-col transition-all duration-300">
+<!-- Top Pull / Drag Handle -->
+<div class="w-10 h-1 bg-outline-variant rounded-full mx-auto mb-3.5"></div>
+<!-- Category Status Super-Header Pill / Tag -->
+<div class="flex items-center gap-1.5 mb-3">
+<span class="w-2 h-2 rounded-full bg-tertiary-container animate-pulse"></span>
+<span class="text-label-sm font-label-sm text-tertiary tracking-wide font-bold">
+          NOT YET · HERE'S THE ANSWER
+        </span>
+</div>
+<!-- Main Sign Presentation: Sign Card Thumbnail + Korean Hangul Headline Row -->
+<div class="flex items-center gap-3.5 pb-2">
+<!-- Thumbnail Preview of Subway Sign Entrance -->
+<div class="w-[72px] h-[72px] rounded-xl overflow-hidden flex-shrink-0 bg-surface-container-high border border-outline-variant/30 shadow-md">
+<img class="w-full h-full object-cover" data-alt="A clean architectural photograph of a modern Seoul metro subway station stairway entrance featuring a sleek signage cube clearly inscribed with Korean text 지하철 and urban subway icon. Bright daylight illuminates the concrete station entryway with crisp, legible typography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkNuRdrZYII43iwJQzR3OG4ilLb-o9P3d9TQB6sO7MZ2rt6qjo2VkD8cFeA6pfoXgfryfatGAMUqimqFfWM7fgP-3J1753Vyn9PMET_0T3te5_IhfNVfJqyLubEM6t7XQghUM6FFoWmmHpXMP9ijBJqyXasLEH0sAhOAC7bbKFmenu6BvNlK1oE6s84akwys-qFdhibpx7n2BCK0cTBGMc7FnXOBuc3hrfq0_zp9Q_3qvUDfYMM4zpEQ"/>
+</div>
+<!-- Korean Word, Audio pronounce button & Romanization -->
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2">
+<h1 class="text-hangul-display font-hangul-display text-on-surface tracking-tight">지하철</h1>
+<button aria-label="Listen to pronunciation" class="w-8 h-8 rounded-full bg-surface-variant hover:bg-surface-bright flex items-center justify-center text-primary-fixed-dim transition-colors active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="volume_up">volume_up</span>
+</button>
+</div>
+<p class="text-body-sm font-body-sm text-outline mt-0.5">
+            [지하철] <span class="text-outline-variant mx-1">·</span> ji-ha-cheol
+          </p>
+</div>
+</div>
+<!-- Bold English Translation -->
+<div class="mt-2 mb-3">
+<h2 class="text-headline-sm font-headline-sm text-on-surface tracking-tight">Subway</h2>
+</div>
+<!-- Syllable Breakdown Sub-Pills Container -->
+<div class="flex flex-wrap items-center gap-2 mb-3.5">
+<!-- Syllable 1 -->
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant/20 shadow-sm">
+<span class="text-label-md font-label-md font-bold text-on-surface">지하</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">underground</span>
+</div>
+<!-- Syllable 2 -->
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant/20 shadow-sm">
+<span class="text-label-md font-label-md font-bold text-on-surface">철</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">rail</span>
+</div>
+</div>
+<!-- Cultural Insight & Travel Tip Box -->
+<aside class="flex items-start gap-2.5 p-3 rounded-xl bg-surface-container-low border border-outline-variant/20 mb-3.5">
+<span class="material-symbols-outlined text-[20px] text-primary flex-shrink-0 mt-0.5" data-icon="lightbulb">lightbulb</span>
+<p class="text-body-sm font-body-sm text-on-surface-variant leading-snug">
+          Station signs also show the line number and distinct color code for easy navigation.
+        </p>
+</aside>
+<!-- Learning Spaced-Repetition Micro-Note -->
+<div class="flex items-center justify-center gap-1.5 mb-3 text-center">
+<span class="material-symbols-outlined text-[15px] text-outline" data-icon="replay">replay</span>
+<p class="text-label-sm font-label-sm text-outline">You'll see this again in a few cards.</p>
+</div>
+<!-- Primary Action Button: Next (Full-width Seoul Electric Blue) -->
+<button class="w-full h-[52px] rounded-full bg-primary-container text-on-primary-container hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-lg shadow-primary-container/25" type="button">
+<span class="text-label-lg font-label-lg font-bold">Next</span>
+<span class="material-symbols-outlined text-[20px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<!-- Mobile Safe-Zone Home Indicator Spacer -->
+<div class="w-32 h-1 bg-outline-variant/40 rounded-full mx-auto mt-4"></div>
+</section>
+</main>
+</body></html>

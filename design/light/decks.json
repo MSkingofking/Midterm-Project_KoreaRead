@@ -1,0 +1,8 @@
+[
+  {"id":"transport","title":"Transport & Directions","ko":"교통·이동","description":"Stations, routes and directions","icon":"train","price":0,"photo":"transport.png"},
+  {"id":"food","title":"Food & Drink","ko":"음식·음료","description":"Cafes, restaurants and menus","icon":"restaurant","price":10,"photo":"food.png"},
+  {"id":"shopping","title":"Shopping & Life","ko":"쇼핑·생활","description":"Everyday shops and services","icon":"storefront","price":10,"photo":"shopping.png"},
+  {"id":"facilities","title":"Stay & Facilities","ko":"숙박·시설","description":"Places and facilities for travelers","icon":"hotel","price":10,"photo":"facilities.png"},
+  {"id":"health","title":"Health & Services","ko":"건강·서비스","description":"Care and medical services","icon":"medical_services","price":10,"photo":"health.png"},
+  {"id":"notices","title":"Notices","ko":"이용 안내","description":"Short notices on doors and walls","icon":"info","price":10,"photo":"notices.png"}
+]

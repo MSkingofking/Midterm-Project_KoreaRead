@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "date": "2026-10-07T05:33:01.990Z",
+  "engine": "Headless Microsoft Edge",
+  "networkRequests": [],
+  "consoleErrors": [],
+  "checks": 12,
+  "touchSwipe": true,
+  "touchPinch": true,
+  "modalFocusAndEscape": true
+}

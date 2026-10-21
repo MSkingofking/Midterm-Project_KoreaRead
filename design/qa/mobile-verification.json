@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "date": "2026-10-20T19:18:12.564Z",
+  "engine": "Headless Microsoft Edge",
+  "checks": [
+    "Desktop phone frame and three-step onboarding into learning",
+    "Reveal, embedded pronunciation, nested photo zoom, Escape",
+    "Left answer before commit, cancel, right classification, undo and reload",
+    "Mouse drag in scaled desktop frame",
+    "Dates, ten-card completion, saved summary, browse and categories",
+    "Reset confirmation and 320/390/430 px mobile layouts",
+    "Touch swipe both directions, undo, answer Next and pinch zoom"
+  ],
+  "consoleErrors": [],
+  "externalRequests": []
+}
