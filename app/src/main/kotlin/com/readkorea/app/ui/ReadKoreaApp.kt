@@ -10,8 +10,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import com.readkorea.app.R
 import com.readkorea.core.model.AppScreen
 import com.readkorea.core.usecase.LaunchApp
@@ -30,13 +30,12 @@ fun ReadKoreaApp(launchApp: LaunchApp) {
 
 @Composable
 private fun LearnFoundationScreen() {
-    val context = LocalContext.current
     Column(
         modifier = Modifier.fillMaxSize().testTag("learn_screen"),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text(text = context.getString(R.string.learn_title), style = MaterialTheme.typography.headlineLarge)
-        Text(text = context.getString(R.string.phase_one_message))
+        Text(text = stringResource(R.string.learn_title), style = MaterialTheme.typography.headlineLarge)
+        Text(text = stringResource(R.string.phase_one_message))
     }
 }

@@ -19,7 +19,7 @@ jobs:
       - name: JVM tests and debug builds
         run: |
           chmod +x ./gradlew
-          ./gradlew :core:test :app:assembleDebug :app:assembleDebugAndroidTest --stacktrace
+          ./gradlew :core:test :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug --stacktrace
 
   android-ui:
     runs-on: ubuntu-latest

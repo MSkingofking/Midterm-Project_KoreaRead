@@ -13,13 +13,13 @@
 
 ## 실행·테스트
 
-JDK 17, Android SDK API 37과 Build Tools 36.0.0이 필요하다. Android Studio에서 루트 폴더를 열어 `app`을 실행한다. 명령행 검증:
+JDK 17, Android SDK API 37과 Build Tools 36.0.0이 필요하다. Android Studio에서 루트 폴더를 열어 `app`을 실행한다. Windows 명령행 검증:
 
 ```powershell
-.\gradlew.bat :core:test :app:assembleDebug :app:assembleDebugAndroidTest
-.\gradlew.bat :app:connectedDebugAndroidTest
+.\scripts\gradle-windows.ps1 :core:test :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug
+.\scripts\gradle-windows.ps1 :app:connectedDebugAndroidTest
 ```
 
-Windows에서 프로젝트 경로나 Gradle 캐시 경로에 한글이 있으면 Gradle 테스트 워커의 클래스 경로가 깨질 수 있다. 이 경우 영문 경로의 디렉터리 접합점과 영문 경로의 `GRADLE_USER_HOME`을 사용한다. `android.overridePathCheck=true`는 해당 경로에서 Android 플러그인의 초기 경로 검사를 통과시키기 위한 설정이다. CI는 Linux에서 JVM 테스트·빌드·Compose 기기 테스트를 각각 수행한다.
+Windows에서 프로젝트 경로나 Gradle 캐시 경로에 한글이 있으면 Gradle 테스트 워커의 클래스 경로가 깨질 수 있다. 위 스크립트가 `C:\Users\Public\ReadKoreaGradle` 아래에 이 프로젝트 전용 영문 접합점과 캐시를 만들고 명령 종료 후 환경 변수를 복원한다. 직접 `gradlew.bat`을 실행하려면 작업 경로와 `GRADLE_USER_HOME`을 모두 영문 경로로 지정한다. `android.overridePathCheck=true`는 Android 플러그인의 초기 경로 검사를 통과시키기 위한 설정이다. CI는 Linux에서 JVM 테스트·빌드·Compose 기기 테스트를 각각 수행한다.
 
 현재 Android 앱은 외부 API를 호출하거나 Typecast API 키를 담지 않는다. 실제 결제는 이번 데모 범위에 포함되지 않는다.
