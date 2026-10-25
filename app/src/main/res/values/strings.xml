@@ -1,6 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Read Korea</string>
-    <string name="learn_title">Learn</string>
-    <string name="phase_one_message">Android foundation ready</string>
 </resources>
