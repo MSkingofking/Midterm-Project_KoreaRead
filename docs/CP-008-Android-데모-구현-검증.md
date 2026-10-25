@@ -22,7 +22,7 @@ $env:GRADLE_USER_HOME='C:\ReadKoreaGradleHome'
 ./gradlew.bat :core:test :app:connectedDebugAndroidTest :app:lintDebug --offline --max-workers=2 --console=plain
 ```
 
-최종 실행 결과: JVM 13건 통과, Android 37 에뮬레이터 7건 통과, lint 오류 0건(기존 적응형 아이콘 디렉터리의 불필요한 버전 표기 경고 1건). 디버그 APK는 `app/build/outputs/apk/debug/app-debug.apk`에 생성된다. `verifyOfflineContent`는 6개 테마·60개 고정 ID·각각 사진/두 음성·현지어 필드·188개 번들 파일 SHA-256을 검사한다. 앱 Manifest에 인터넷 권한이 없고 API 키도 앱에 포함하지 않는다. Typecast 생성 스크립트의 attribution은 `source=api-page`, `generated_by=codex`를 유지한다.
+최종 실행 결과: JVM 13건 통과, Android 37 에뮬레이터 9건 통과, lint 오류 0건(기존 적응형 아이콘 디렉터리의 불필요한 버전 표기 경고 1건). 디버그 APK는 `app/build/outputs/apk/debug/app-debug.apk`에 생성된다. `verifyOfflineContent`는 6개 테마·60개 고정 ID·각각 사진/두 음성·현지어 필드·188개 번들 파일 SHA-256을 검사한다. 앱 Manifest에 인터넷 권한이 없고 API 키도 앱에 포함하지 않는다. Typecast 생성 스크립트의 attribution은 `source=api-page`, `generated_by=codex`를 유지한다.
 
 에뮬레이터에서 간판 사진 위 스와이프와 정답 시트 표시를 수동 확인했다. 320dp·글자 크기 200%에서는 홈이 세로 스크롤되도록 하고 공통 하단 탭 높이와 글자 크기를 조정했다. 광범위한 단말·OS 조합의 시각 검수는 별도 수행해야 한다.
 

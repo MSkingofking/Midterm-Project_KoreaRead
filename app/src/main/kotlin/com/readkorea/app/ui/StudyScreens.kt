@@ -23,6 +23,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -30,6 +31,7 @@ import androidx.compose.ui.unit.sp
 import com.readkorea.app.data.Preferences
 import com.readkorea.app.data.SignContent
 import com.readkorea.core.model.*
+import kotlin.math.abs
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable internal fun StudyScreen(controller: AppController, state: AppUiState, ja: Boolean, send: (UiEvent) -> Unit) {
@@ -52,14 +54,25 @@ import com.readkorea.core.model.*
         }
         LinearProgressIndicator(progress = { session.index / 10f }, modifier = Modifier.fillMaxWidth().height(5.dp), color = Blue)
         var drag by remember(session.index) { mutableFloatStateOf(0f) }
-        Box(Modifier.weight(1f).fillMaxWidth().background(Color.White)
+        var startedOnArrow by remember(session.index) { mutableStateOf(false) }
+        Box(Modifier.weight(1f).fillMaxWidth().background(Color.White).testTag("card_swipe_area")
             .pointerInput(session.id, session.index, study.answerOpen) {
-                detectHorizontalDragGestures(onHorizontalDrag = { change, amount -> change.consume(); drag += amount },
+                val threshold = 65.dp.toPx()
+                val arrowBand = 58.dp.toPx()
+                val arrowHalfHeight = 35.dp.toPx()
+                detectHorizontalDragGestures(onDragStart = { start ->
+                    drag = 0f
+                    startedOnArrow = abs(start.y - size.height / 2f) < arrowHalfHeight &&
+                        (start.x < arrowBand || start.x > size.width - arrowBand)
+                }, onHorizontalDrag = { change, amount ->
+                    if (!startedOnArrow) { change.consume(); drag += amount }
+                },
                     onDragEnd = {
-                        if (drag < -65f) sendStudy(StudyAction.Advance(AdvanceMethod.SWIPE_LEFT), null)
-                        if (drag > 65f && session.index > 0) sendStudy(StudyAction.Previous, null)
+                        if (!startedOnArrow && drag < -threshold) sendStudy(StudyAction.Advance(AdvanceMethod.SWIPE_LEFT), null)
+                        if (!startedOnArrow && drag > threshold && session.index > 0) sendStudy(StudyAction.Previous, null)
                         drag = 0f
-                    })
+                        startedOnArrow = false
+                    }, onDragCancel = { drag = 0f; startedOnArrow = false })
             }) {
             AnimatedContent(targetState = session.index, transitionSpec = {
                 val direction = if (targetState > initialState) AnimatedContentTransitionScope.SlideDirection.Left

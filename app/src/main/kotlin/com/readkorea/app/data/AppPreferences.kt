@@ -16,7 +16,13 @@ data class Preferences(val voice: String = "female", val autoPlay: Boolean = tru
     val lastDeck: String = "transport", val language: String = "system", val lastCompletedDay: Long = 0,
     val dailyCompletions: Int = 0)
 
-class AppPreferences(private val context: Context) {
+interface PreferencesPort {
+    suspend fun load(): Preferences
+    suspend fun save(p: Preferences)
+    fun isJapanese(choice: String): Boolean
+}
+
+class AppPreferences(private val context: Context) : PreferencesPort {
     private val voice = stringPreferencesKey("voice")
     private val auto = booleanPreferencesKey("auto")
     private val reading = booleanPreferencesKey("reading")
@@ -27,7 +33,7 @@ class AppPreferences(private val context: Context) {
     private val completedDay = longPreferencesKey("last_completed_day")
     private val completions = intPreferencesKey("daily_completions")
 
-    suspend fun load(): Preferences {
+    override suspend fun load(): Preferences {
         val data = context.dataStore.data.first()
         val language = if (Build.VERSION.SDK_INT >= 33) {
             val tags = context.getSystemService(LocaleManager::class.java).applicationLocales.toLanguageTags()
@@ -37,12 +43,12 @@ class AppPreferences(private val context: Context) {
             data[haptic] ?: true, data[keep] ?: true, data[last] ?: "transport", language,
             data[completedDay] ?: 0, data[completions] ?: 0)
     }
-    fun isJapanese(choice: String): Boolean = when (choice) {
+    override fun isJapanese(choice: String): Boolean = when (choice) {
         "ja" -> true
         "en" -> false
         else -> Locale.getDefault().language == "ja"
     }
-    suspend fun save(p: Preferences) {
+    override suspend fun save(p: Preferences) {
         context.dataStore.edit {
             it[voice] = p.voice; it[auto] = p.autoPlay; it[reading] = p.readingAid
             it[haptic] = p.haptics; it[keep] = p.keepProgress; it[last] = p.lastDeck

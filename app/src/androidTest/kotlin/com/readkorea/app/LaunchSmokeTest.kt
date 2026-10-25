@@ -9,6 +9,9 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipe
+import androidx.compose.ui.geometry.Offset
 import org.junit.Rule
 import org.junit.Test
 
@@ -49,6 +52,17 @@ class LaunchSmokeTest {
         compose.onNodeWithTag("tab_learn").performClick()
         compose.waitUntil(10000) { compose.onAllNodesWithText("Start ▶").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText("Start ▶").performClick()
+        compose.onNodeWithContentDescription("Next card").performTouchInput {
+            swipe(Offset(center.x, center.y), Offset(center.x - 180f, center.y), durationMillis = 300)
+        }
+        compose.onNodeWithText("1 of 10").assertIsDisplayed()
+        compose.onNodeWithTag("card_swipe_area").performTouchInput {
+            swipe(Offset(center.x, center.y), Offset(center.x - 300f, center.y), durationMillis = 300)
+        }
+        compose.waitUntil(10000) { compose.onAllNodesWithText("2 of 10").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithContentDescription("Previous card").performClick()
+        compose.waitUntil(10000) { compose.onAllNodesWithText("1 of 10").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("1 of 10").assertIsDisplayed()
         repeat(10) {
             compose.waitUntil(10000) { compose.onAllNodesWithText("Tap to reveal the answer").fetchSemanticsNodes().isNotEmpty() }
             compose.onNodeWithText("Tap to reveal the answer").performClick()

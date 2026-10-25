@@ -54,9 +54,9 @@ class AppController(
     application: Application,
     val catalog: Catalog,
     private val studyStore: StudyStore,
-    private val walletStore: RoomWallet,
-    private val preferencesStore: AppPreferences,
-    private val audio: OfflineAudio,
+    private val walletStore: WalletPort,
+    private val preferencesStore: PreferencesPort,
+    private val audio: AudioPort,
     private val engine: StudyEngine = StudyEngine(StudyClock { LocalDate.now() }, IdSource { UUID.randomUUID().toString() }),
 ) : AndroidViewModel(application), EventSink {
     private val mutex = Mutex()
@@ -166,11 +166,11 @@ class AppController(
                 current.prefs.copy(dailyCompletions = (current.prefs.dailyCompletions - 1).coerceAtLeast(0))
             else -> current.prefs
         }
-        if (prefs != current.prefs && prefs.keepProgress) preferencesStore.save(prefs)
         mutable.value = current.copy(study = outcome.state, progress = outcome.state.progress, prefs = prefs, page = nextPage)
         if (event.action == StudyAction.Reveal && current.prefs.autoPlay) playSignAudio(requireNotNull(state.session.currentId))
         if (event.action == StudyAction.CloseAnswer || event.action is StudyAction.Advance || event.action == StudyAction.Previous) audio.stop()
         if (outcome.completedNow) audio.playResult()
+        if (prefs != current.prefs && prefs.keepProgress) preferencesStore.save(prefs)
         return outcome
     }
     override fun onCleared() { audio.release() }

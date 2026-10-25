@@ -4,15 +4,16 @@ import android.content.Context
 import android.media.MediaPlayer
 import android.media.AudioAttributes
 import android.media.SoundPool
+import com.readkorea.core.usecase.AudioPort
 
-class OfflineAudio(private val context: Context) {
+class OfflineAudio(private val context: Context) : AudioPort {
     private var player: MediaPlayer? = null
     private val pool = SoundPool.Builder().setMaxStreams(1).setAudioAttributes(
         AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
             .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build()).build()
     private val resultId: Int = context.assets.openFd("audio/result.wav").use { pool.load(it, 1) }
-    fun playPronunciation(id: String, voice: String) = play("audio/${if (voice == "male") "male" else "female"}/$id.mp3")
-    fun playResult() { stop(); pool.play(resultId, 1f, 1f, 1, 0, 1f) }
+    override fun playPronunciation(signId: String, voice: String) = play("audio/${if (voice == "male") "male" else "female"}/$signId.mp3")
+    override fun playResult() { stop(); pool.play(resultId, 1f, 1f, 1, 0, 1f) }
     private fun play(path: String): Boolean {
         stop()
         try {
@@ -27,6 +28,6 @@ class OfflineAudio(private val context: Context) {
             return true
         } catch (_: Exception) { stop(); return false }
     }
-    fun stop() { player?.runCatching { stop(); release() }; player = null }
-    fun release() { stop(); pool.release() }
+    override fun stop() { player?.runCatching { stop(); release() }; player = null }
+    override fun release() { stop(); pool.release() }
 }
