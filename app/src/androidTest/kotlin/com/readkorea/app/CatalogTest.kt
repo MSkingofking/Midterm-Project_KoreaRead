@@ -3,6 +3,7 @@ package com.readkorea.app
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.readkorea.app.data.Catalog
+import com.readkorea.app.data.LocalCatalog
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -29,5 +30,24 @@ class CatalogTest {
         assertTrue(catalog.sign("takeout").jaTip.contains("持ち帰り"))
         assertTrue(catalog.sign("clinic").jaMeaning.contains("診療所"))
         assertTrue(catalog.sign("transfer").jaTip.contains("乗り換え"))
+    }
+
+    @Test fun localQuizzesHaveRealPhotosBothLanguagesAndTypecastVoices() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val catalog = LocalCatalog(context)
+        assertEquals(25, catalog.signs.size)
+        assertEquals(listOf(7, 6, 7, 5), catalog.regions.map { catalog.inRegion(it.id).size })
+        catalog.signs.forEach { sign ->
+            assertTrue(sign.enAnswer.isNotBlank() && sign.jaAnswer.isNotBlank())
+            assertTrue(sign.enSummary.isNotBlank() && sign.jaSummary.isNotBlank())
+            assertEquals(3, sign.options(false).size)
+            assertEquals(3, sign.options(true).size)
+            assertTrue(sign.options(false).contains(sign.enAnswer))
+            assertTrue(sign.options(true).contains(sign.jaAnswer))
+            listOf("local/${sign.id}.png", "audio/local/male/${sign.id}.mp3",
+                "audio/local/female/${sign.id}.mp3").forEach { file ->
+                context.assets.open(file).use { assertTrue(it.read() != -1) }
+            }
+        }
     }
 }

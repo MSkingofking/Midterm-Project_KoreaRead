@@ -45,6 +45,9 @@ internal fun tx(ja: Boolean, en: String, jp: String) = if (ja) jp else en
                 state.page == Page.DETAIL -> DetailScreen(controller, state, ja, send)
                 state.page == Page.WALLET -> WalletScreen(state, ja, send)
                 state.page == Page.HELP -> HelpScreen(ja, send)
+                state.page == Page.LOCAL_QUIZ -> LocalQuizScreen(controller, state, ja, send)
+                state.page == Page.LOCAL_INFO -> LocalInfoScreen(controller, state, ja, send)
+                state.page == Page.LOCAL_SUMMARY -> LocalSummaryScreen(controller, state, ja, send)
             }
         }
         state.unlockDeckId?.let { id ->

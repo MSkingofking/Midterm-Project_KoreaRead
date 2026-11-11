@@ -14,6 +14,7 @@ import androidx.compose.ui.test.swipe
 import androidx.compose.ui.geometry.Offset
 import org.junit.Rule
 import org.junit.Test
+import org.junit.Assert.assertEquals
 
 class LaunchSmokeTest {
     @get:Rule
@@ -26,6 +27,21 @@ class LaunchSmokeTest {
         compose.onNodeWithTag("tab_my_signs").assertIsDisplayed()
         compose.onNodeWithTag("tab_settings").assertIsDisplayed()
         compose.onNodeWithText("Themes").assertIsDisplayed()
+    }
+
+    @Test
+    fun localSignChoiceOpensInformationAndNextPhoto() {
+        compose.waitUntil(10000) { compose.onAllNodesWithTag("local_region_myeongdong").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("local_region_myeongdong").performScrollTo().performClick()
+        compose.onNodeWithText("1 / 7").assertIsDisplayed()
+        assertEquals(0, compose.onAllNodesWithTag("local_prev").fetchSemanticsNodes().size)
+        compose.onNodeWithTag("local_option_1").performScrollTo().performClick()
+        compose.waitUntil(10000) { compose.onAllNodesWithTag("local_play_audio").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("명동교자").assertIsDisplayed()
+        compose.onNodeWithTag("local_play_audio").performClick()
+        compose.onNodeWithTag("local_next").assertIsDisplayed().performClick()
+        compose.waitUntil(10000) { compose.onAllNodesWithText("2 / 7").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("local_prev").assertIsDisplayed()
     }
 
     @Test

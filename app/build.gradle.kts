@@ -86,6 +86,22 @@ val verifyOfflineContent = tasks.register("verifyOfflineContent") {
             val actual = digest.digest(assets.resolve(path).readBytes()).joinToString("") { "%02x".format(it) }
             require(actual == expected) { "Damaged offline asset: $path" }
         }
+        val localCatalog = assets.resolve("local/catalog.json").readText(Charsets.UTF_8)
+        val localIds = Regex("\\\"id\\\"\\s*:\\s*\\\"(sign_[0-9]{3})\\\"")
+            .findAll(localCatalog).map { it.groupValues[1] }.toList()
+        require(localIds.size == 25 && localIds.toSet().size == 25) { "Expected 25 distinct Local signs" }
+        listOf("enAnswer", "jaAnswer", "enSummary", "jaSummary", "roman", "mapSearchUrl")
+            .forEach { field -> require(Regex("\\\"$field\\\"\\s*:\\s*\\\"[^\\\"]+\\\"").findAll(localCatalog).count() == 25) {
+                "Missing Local field: $field"
+            } }
+        val localHashes = project.file("../docs/CP-010-local-asset-hashes.json").readText(Charsets.UTF_8)
+        val localEntries = Regex("\\\"([^\\\"]+)\\\"\\s*:\\s*\\\"([0-9a-f]{64})\\\"")
+            .findAll(localHashes).associate { it.groupValues[1] to it.groupValues[2] }
+        require(localEntries.size == 77) { "Local asset hash manifest is incomplete" }
+        localEntries.forEach { (path, expected) ->
+            val actual = digest.digest(assets.resolve(path).readBytes()).joinToString("") { "%02x".format(it) }
+            require(actual == expected) { "Damaged Local asset: $path" }
+        }
     }
 }
 tasks.named("preBuild") { dependsOn(verifyOfflineContent) }

@@ -42,14 +42,23 @@ class AppControllerTest {
     }
     private class SpyAudio : AudioPort {
         var resultCalls = 0
-        override fun playPronunciation(signId: String, voice: String) = true
+        val played = mutableListOf<Pair<String, String>>()
+        override fun playPronunciation(signId: String, voice: String) = true.also { played += signId to voice }
         override fun playResult() { resultCalls++ }
         override fun stop() {}
         override fun release() {}
     }
-    private suspend fun controller(store: MemoryStudyStore, prefs: MemoryPreferences, audio: SpyAudio): AppController {
+    private class MemoryLocalStore : LocalSessionPort {
+        var saved: LocalQuizSession? = null
+        override suspend fun load() = saved
+        override suspend fun save(session: LocalQuizSession) { saved = session }
+        override suspend fun clear() { saved = null }
+    }
+    private suspend fun controller(store: MemoryStudyStore, prefs: MemoryPreferences, audio: SpyAudio,
+        local: MemoryLocalStore = MemoryLocalStore()): AppController {
         val app = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as Application
-        val controller = AppController(app, Catalog(app), store, MemoryWallet(), prefs, audio)
+        val controller = AppController(app, Catalog(app), store, MemoryWallet(), prefs, audio,
+            LocalCatalog(app), local)
         withTimeout(10000) { controller.state.first { !it.loading } }
         controller.send(UiEvent.StartDeck("transport"))
         withTimeout(10000) { controller.state.first { it.page == Page.STUDY } }
@@ -83,5 +92,26 @@ class AppControllerTest {
         assertEquals(Page.SUMMARY, controller.state.value.page)
         assertEquals(1, audio.resultCalls)
         assertEquals(1, prefs.value.dailyCompletions)
+    }
+
+    @Test fun localWrongAnswerStillOpensInfoAndPersistsBeforeNext() = runBlocking {
+        val local = MemoryLocalStore()
+        val audio = SpyAudio()
+        val controller = controller(MemoryStudyStore(), MemoryPreferences(), audio, local)
+        controller.send(UiEvent.StartLocal("myeongdong"))
+        val first = withTimeout(10000) { controller.state.first { it.page == Page.LOCAL_QUIZ } }.local!!
+        assertEquals(7, first.signIds.size)
+        controller.send(UiEvent.LocalNext(first.currentId, first.revision))
+        assertEquals(0, controller.state.value.local!!.index)
+        controller.send(UiEvent.LocalChoose(first.currentId, first.revision, 1))
+        val info = withTimeout(10000) { controller.state.first { it.page == Page.LOCAL_INFO } }
+        assertFalse(info.local!!.answers.getValue(first.currentId).correct)
+        assertEquals(info.local, local.saved)
+        assertEquals(first.currentId, audio.played.last().first)
+        controller.send(UiEvent.LocalNext(first.currentId, info.local.revision))
+        val second = withTimeout(10000) { controller.state.first { it.page == Page.LOCAL_QUIZ && it.local?.index == 1 } }
+        controller.send(UiEvent.LocalPrevious(second.local!!.revision))
+        val previous = withTimeout(10000) { controller.state.first { it.page == Page.LOCAL_QUIZ && it.local?.index == 0 } }
+        assertFalse(previous.local!!.answers.getValue(first.currentId).correct)
     }
 }

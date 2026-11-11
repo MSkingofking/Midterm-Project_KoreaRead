@@ -11,6 +11,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -89,6 +90,45 @@ import java.time.LocalDate
                     }
                     Text(if (unlocked) "→" else "🔒", color = if (unlocked) Blue else Muted)
                 }
+            }
+        }
+        Spacer(Modifier.height(10.dp))
+        Text("Local", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = Navy)
+        Spacer(Modifier.height(10.dp))
+        Surface(shape = RoundedCornerShape(20.dp), color = Color.White, shadowElevation = 2.dp) {
+            Column {
+                Box(Modifier.fillMaxWidth().height(145.dp)) {
+                    AssetImage("local/seoul.jpg", Modifier.fillMaxSize(), ContentScale.Crop, "Seoul skyline")
+                    Box(Modifier.fillMaxSize().background(Color(0xFF061C49).copy(alpha = .68f)))
+                    Column(Modifier.align(Alignment.CenterStart).padding(20.dp)) {
+                        Text("CHAPTER 01 · SEOUL", color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        Text("Seoul  서울", color = Color.White, fontSize = 29.sp, fontWeight = FontWeight.Bold)
+                        Text(tx(ja, "Read real shop signs across four neighborhoods.", "4つの街で、実際のお店の看板を読んでみましょう。"),
+                            color = Color.White, fontSize = 12.sp)
+                    }
+                }
+                controller.localCatalog.regions.chunked(2).forEachIndexed { row, regions ->
+                    Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 5.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        regions.forEachIndexed { column, region ->
+                            Surface(Modifier.weight(1f).heightIn(min = 87.dp)
+                                .clickable { send(UiEvent.StartLocal(region.id)) }
+                                .testTag("local_region_${region.id}"),
+                                shape = RoundedCornerShape(14.dp), color = Pale,
+                                border = BorderStroke(1.dp, Color(0xFFE4EAF4))) {
+                                Column(Modifier.padding(10.dp)) {
+                                    Text("0${row * 2 + column + 1}  ·  ${controller.localCatalog.inRegion(region.id).size} SIGNS",
+                                        color = Red, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                                    Text(if (ja) region.japanese else region.english, color = Navy,
+                                        fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                                    Text(if (ja) region.jaDescription else region.enDescription,
+                                        color = Muted, fontSize = 11.sp)
+                                }
+                            }
+                        }
+                    }
+                }
+                Spacer(Modifier.height(7.dp))
             }
         }
         Spacer(Modifier.height(18.dp))

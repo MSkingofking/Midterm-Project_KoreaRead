@@ -1,0 +1,505 @@
+{
+  "version": 1,
+  "signs": [
+    {
+      "id": "sign_001",
+      "regionId": "myeongdong",
+      "korean": "명동교자",
+      "roman": "myeong-dong gyo-ja",
+      "enAnswer": "Myeongdong Kyoja, a dumpling and noodle restaurant",
+      "enWrong": [
+        "A cosmetics shop",
+        "A subway station"
+      ],
+      "enSummary": "The sign names Myeongdong Kyoja. 교자 is a word for dumplings, and the name helps you spot the restaurant on a busy street.",
+      "jaAnswer": "明洞餃子。カルグクスとマンドゥのお店",
+      "jaWrong": [
+        "コスメショップ",
+        "地下鉄の駅"
+      ],
+      "jaSummary": "「明洞餃子」は店名です。餃子の文字を目印に、麺料理やマンドゥを出す店だと分かります。",
+      "mapSearchUrl": "https://map.naver.com/p/search/%EB%AA%85%EB%8F%99%20%EB%AA%85%EB%8F%99%EA%B5%90%EC%9E%90",
+      "addressVerified": false
+    },
+    {
+      "id": "sign_002",
+      "regionId": "myeongdong",
+      "korean": "하동관",
+      "roman": "ha-dong-gwan",
+      "enAnswer": "Hadongkwan, a Korean beef soup restaurant",
+      "enWrong": [
+        "A bookshop",
+        "A shoe repair shop"
+      ],
+      "enSummary": "The vertical sign reads 하동관. The smaller text mentions 곰탕, a clear Korean beef soup.",
+      "jaAnswer": "河東館。コムタンのお店",
+      "jaWrong": [
+        "書店",
+        "靴の修理店"
+      ],
+      "jaSummary": "縦の看板には「하동관」とあります。そばに見える「곰탕」は、牛肉の澄んだスープ料理です。",
+      "mapSearchUrl": "https://map.naver.com/p/search/%EB%AA%85%EB%8F%99%20%ED%95%98%EB%8F%99%EA%B4%80",
+      "addressVerified": false
+    },
+    {
+      "id": "sign_003",
+      "regionId": "myeongdong",
+      "korean": "충무김밥",
+      "roman": "chung-mu gim-bap",
+      "enAnswer": "Chungmu-style seaweed rice rolls",
+      "enWrong": [
+        "A fried chicken shop",
+        "A clothing store"
+      ],
+      "enSummary": "The sign advertises 충무김밥, small seaweed rice rolls usually served with side dishes.",
+      "jaAnswer": "忠武キンパ。小さな海苔巻き",
+      "jaWrong": [
+        "フライドチキン店",
+        "洋服店"
+      ],
+      "jaSummary": "「충무김밥」は、ご飯を海苔で巻いた一口サイズのキンパ。おかずと一緒に食べることが多い料理です。",
+      "mapSearchUrl": "https://map.naver.com/p/search/%EB%AA%85%EB%8F%99%20%EC%B6%A9%EB%AC%B4%EA%B9%80%EB%B0%A5",
+      "addressVerified": false
+    },
+    {
+      "id": "sign_004",
+      "regionId": "myeongdong",
+      "korean": "명동돈가스",
+      "roman": "myeong-dong don-ga-seu",
+      "enAnswer": "Myeongdong pork cutlet restaurant",
+      "enWrong": [
+        "A traditional tea house",
+        "A pharmacy"
+      ],
+      "enSummary": "돈가스 is Korea's familiar name for a breaded pork cutlet. Here it appears in the restaurant name.",
+      "jaAnswer": "明洞とんかつのお店",
+      "jaWrong": [
+        "伝統茶屋",
+        "薬局"
+      ],
+      "jaSummary": "「돈가스」は韓国で親しまれるとんかつのこと。店名にも料理名が入っています。",
+      "mapSearchUrl": "https://map.naver.com/p/search/%EB%AA%85%EB%8F%99%20%EB%AA%85%EB%8F%99%EB%8F%88%EA%B0%80%EC%8A%A4",
+      "addressVerified": false
+    },
+    {
+      "id": "sign_005",
+      "regionId": "myeongdong",
+      "korean": "미성옥",
+      "roman": "mi-seong-ok",
+      "enAnswer": "Miseongok, an ox-bone soup restaurant",
+      "enWrong": [
+        "A beauty salon",
+        "A stationery store"
+      ],
+      "enSummary": "The yellow board shows the name 미성옥 alongside 설렁탕, a mild Korean ox-bone soup.",
+      "jaAnswer": "美成屋。ソルロンタンのお店",
+      "jaWrong": [
+        "美容室",
+        "文房具店"
+      ],
+      "jaSummary": "黄色い看板の「설렁탕」は、牛骨をじっくり煮込んだ白いスープ料理です。",
+      "mapSearchUrl": "https://map.naver.com/p/search/%EB%AA%85%EB%8F%99%20%EB%AF%B8%EC%84%B1%EC%98%A5",
+      "addressVerified": false
+    },
+    {
+      "id": "sign_006",
+      "regionId": "myeongdong",
+      "korean": "명동함흥면옥",
+      "roman": "myeong-dong ham-heung myeon-ok",
+      "enAnswer": "Myeongdong Hamheung Myeonok, a noodle restaurant",
+      "enWrong": [
+        "A souvenir shop",
+        "A hotel"
+      ],
+      "enSummary": "The blue sign names a noodle restaurant. 면옥 is a name often used by Korean noodle shops.",
+      "jaAnswer": "明洞咸興麺屋。麺料理のお店",
+      "jaWrong": [
+        "土産物店",
+        "ホテル"
+      ],
+      "jaSummary": "青い看板にある「면옥」は、韓国の麺料理店の名前によく使われます。",
+      "mapSearchUrl": "https://map.naver.com/p/search/%EB%AA%85%EB%8F%99%20%EB%AA%85%EB%8F%99%ED%95%A8%ED%9D%A5%EB%A9%B4%EC%98%A5",
+      "addressVerified": false
+    },
+    {
+      "id": "sign_007",
+      "regionId": "myeongdong",
+      "korean": "영양센터",
+      "roman": "yeong-yang sen-teo",
+      "enAnswer": "Yeongyang Center, a roast-chicken restaurant",
+      "enWrong": [
+        "A health clinic",
+        "A department store"
+      ],
+      "enSummary": "The name sounds like a health center, but the storefront menu advertises roast chicken and meals.",
+      "jaAnswer": "栄養センター。ローストチキンのお店",
+      "jaWrong": [
+        "診療所",
+        "デパート"
+      ],
+      "jaSummary": "「영양센터」は店名。医療施設のように見えますが、店頭のメニューには鶏料理が並びます。",
+      "mapSearchUrl": "https://map.naver.com/p/search/%EB%AA%85%EB%8F%99%20%EC%98%81%EC%96%91%EC%84%BC%ED%84%B0",
+      "addressVerified": false
+    },
+    {
+      "id": "sign_008",
+      "regionId": "hongdae",
+      "korean": "홍대조폭떡볶이",
+      "roman": "hong-dae jo-pok tteok-bok-i",
+      "enAnswer": "Hongdae Jopok Tteokbokki, a spicy rice-cake shop",
+      "enWrong": [
+        "A record store",
+        "A grilled fish shop"
+      ],
+      "enSummary": "The key food word is 떡볶이: chewy rice cakes in a spicy sauce. The rest is part of the shop name.",
+      "jaAnswer": "弘大チョポクトッポッキ。韓国の軽食店",
+      "jaWrong": [
+        "レコード店",
+        "焼き魚のお店"
+      ],
+      "jaSummary": "「떡볶이」は甘辛いソースで食べる餅料理。店名の中でも覚えやすい料理名です。",
+      "mapSearchUrl": "https://map.naver.com/p/search/%ED%99%8D%EB%8C%80%20%ED%99%8D%EB%8C%80%EC%A1%B0%ED%8F%AD%EB%96%A1%EB%B3%B6%EC%9D%B4",
+      "addressVerified": false
+    },
+    {
+      "id": "sign_009",
+      "regionId": "hongdae",
+      "korean": "미미네",
+      "roman": "mi-mi-ne",
+      "enAnswer": "Mimine, a Korean snack-food shop",
+      "enWrong": [
+        "A hair salon",
+        "A bakery"
+      ],
+      "enSummary": "미미네 is the shop name. Its snack-food setting helps you recognize it as a place for a quick meal.",
+      "jaAnswer": "ミミネ。韓国の軽食店",
+      "jaWrong": [
+        "美容室",
+        "パン屋"
+      ],
+      "jaSummary": "「미미네」は店名です。周りのメニューも見て、気軽に食事できる店だと確かめましょう。",
+      "mapSearchUrl": "https://map.naver.com/p/search/%ED%99%8D%EB%8C%80%20%EB%AF%B8%EB%AF%B8%EB%84%A4",
+      "addressVerified": false
+    },
+    {
+      "id": "sign_010",
+      "regionId": "hongdae",
+      "korean": "교도리",
+      "roman": "gyo-do-ri",
+      "enAnswer": "Gyodori, a restaurant",
+      "enWrong": [
+        "A train station",
+        "A camera shop"
+      ],
+      "enSummary": "The three round lights spell 교도리. It is a business name, not a direction or a public sign.",
+      "jaAnswer": "キョドリ。飲食店の名前",
+      "jaWrong": [
+        "鉄道駅",
+        "カメラ店"
+      ],
+      "jaSummary": "丸い照明の文字は「교도리」。行き先案内ではなく、お店の名前です。",
+      "mapSearchUrl": "https://map.naver.com/p/search/%ED%99%8D%EB%8C%80%20%EA%B5%90%EB%8F%84%EB%A6%AC",
+      "addressVerified": false
+    },
+    {
+      "id": "sign_011",
+      "regionId": "hongdae",
+      "korean": "홍콩반점0410",
+      "roman": "hong-kong ban-jeom gong-sa-il-gong",
+      "enAnswer": "Hongkong Banjeom 0410, a Korean-Chinese restaurant",
+      "enWrong": [
+        "A bank branch",
+        "A shoe store"
+      ],
+      "enSummary": "반점 is commonly used in the names of Korean-Chinese restaurants. The digits 0410 are part of this brand name.",
+      "jaAnswer": "香港飯店0410。韓国式中華料理店",
+      "jaWrong": [
+        "銀行",
+        "靴店"
+      ],
+      "jaSummary": "「반점」は韓国式中華料理店の名前によく登場します。「0410」もブランド名の一部です。",
+      "mapSearchUrl": "https://map.naver.com/p/search/%ED%99%8D%EB%8C%80%20%ED%99%8D%EC%BD%A9%EB%B0%98%EC%A0%900410",
+      "addressVerified": false
+    },
+    {
+      "id": "sign_012",
+      "regionId": "hongdae",
+      "korean": "감나무집기사식당",
+      "roman": "gam-na-mu-jip gi-sa sik-dang",
+      "enAnswer": "Gamnamujip, a Korean drivers' diner",
+      "enWrong": [
+        "A guesthouse",
+        "A flower shop"
+      ],
+      "enSummary": "기사식당 means a drivers' restaurant, usually serving straightforward Korean meals.",
+      "jaAnswer": "カムナムチプ。定食を出す運転手食堂",
+      "jaWrong": [
+        "ゲストハウス",
+        "花屋"
+      ],
+      "jaSummary": "「기사식당」はもともと運転手向けの食堂。韓国の家庭的な定食を探す目印になります。",
+      "mapSearchUrl": "https://map.naver.com/p/search/%ED%99%8D%EB%8C%80%20%EA%B0%90%EB%82%98%EB%AC%B4%EC%A7%91%EA%B8%B0%EC%82%AC%EC%8B%9D%EB%8B%B9",
+      "addressVerified": false
+    },
+    {
+      "id": "sign_013",
+      "regionId": "hongdae",
+      "korean": "신미경홍대닭갈비",
+      "roman": "sin-mi-gyeong hong-dae dak-gal-bi",
+      "enAnswer": "Sinmigyeong Hongdae Dakgalbi, a chicken restaurant",
+      "enWrong": [
+        "A noodle factory",
+        "A music school"
+      ],
+      "enSummary": "닭갈비 is the useful food word here: spicy stir-fried chicken, often cooked at the table.",
+      "jaAnswer": "シンミギョン弘大タッカルビ。鶏料理店",
+      "jaWrong": [
+        "製麺所",
+        "音楽教室"
+      ],
+      "jaSummary": "「닭갈비」は鶏肉を野菜と炒めて食べる料理。看板の中の料理名に注目しましょう。",
+      "mapSearchUrl": "https://map.naver.com/p/search/%ED%99%8D%EB%8C%80%20%EC%8B%A0%EB%AF%B8%EA%B2%BD%ED%99%8D%EB%8C%80%EB%8B%AD%EA%B0%88%EB%B9%84",
+      "addressVerified": false
+    },
+    {
+      "id": "sign_014",
+      "regionId": "insadong",
+      "korean": "지대방",
+      "roman": "ji-dae-bang",
+      "enAnswer": "Jidaebang, a traditional Korean tea house",
+      "enWrong": [
+        "A pharmacy",
+        "A bus terminal"
+      ],
+      "enSummary": "지대방 is a tea-house name in Insadong. Look for 차 or 찻집 nearby when searching for Korean tea.",
+      "jaAnswer": "チデバン。韓国伝統茶の店",
+      "jaWrong": [
+        "薬局",
+        "バスターミナル"
+      ],
+      "jaSummary": "仁寺洞の茶屋「지대방」。伝統茶を探すときは「차」「찻집」の文字も手がかりになります。",
+      "mapSearchUrl": "https://map.naver.com/p/search/%EC%9D%B8%EC%82%AC%EB%8F%99%20%EC%A7%80%EB%8C%80%EB%B0%A9",
+      "addressVerified": false
+    },
+    {
+      "id": "sign_015",
+      "regionId": "insadong",
+      "korean": "인사동마늘보쌈",
+      "roman": "in-sa-dong ma-neul bo-ssam",
+      "enAnswer": "Insadong Garlic Bossam, a pork-wrap restaurant",
+      "enWrong": [
+        "A pottery studio",
+        "A coffee roaster"
+      ],
+      "enSummary": "마늘 means garlic and 보쌈 is pork served with leaves and sides for wrapping.",
+      "jaAnswer": "仁寺洞ニンニクポッサム。豚肉料理店",
+      "jaWrong": [
+        "陶芸工房",
+        "コーヒー焙煎店"
+      ],
+      "jaSummary": "「마늘」はニンニク、「보쌈」は豚肉を野菜で包んで食べる韓国料理です。",
+      "mapSearchUrl": "https://map.naver.com/p/search/%EC%9D%B8%EC%82%AC%EB%8F%99%20%EC%9D%B8%EC%82%AC%EB%8F%99%EB%A7%88%EB%8A%98%EB%B3%B4%EC%8C%88",
+      "addressVerified": false
+    },
+    {
+      "id": "sign_016",
+      "regionId": "insadong",
+      "korean": "꽃밥에피다",
+      "roman": "kkot-bap-e pi-da",
+      "enAnswer": "Kkotbap-e Pida, a Korean restaurant",
+      "enWrong": [
+        "A florist",
+        "A language school"
+      ],
+      "enSummary": "The poetic name 꽃밥에피다 belongs to a restaurant. The sign is a shop name rather than an instruction.",
+      "jaAnswer": "コッパベピダ。韓国料理店",
+      "jaWrong": [
+        "花屋",
+        "語学学校"
+      ],
+      "jaSummary": "「꽃밥에피다」は詩的な店名。花屋の案内ではなく、食事をするお店の看板です。",
+      "mapSearchUrl": "https://map.naver.com/p/search/%EC%9D%B8%EC%82%AC%EB%8F%99%20%EA%BD%83%EB%B0%A5%EC%97%90%ED%94%BC%EB%8B%A4",
+      "addressVerified": false
+    },
+    {
+      "id": "sign_017",
+      "regionId": "insadong",
+      "korean": "오설록",
+      "roman": "o-seol-lok",
+      "enAnswer": "Osulloc, a Korean tea shop",
+      "enWrong": [
+        "A shoe shop",
+        "A subway entrance"
+      ],
+      "enSummary": "오설록 is a tea brand. On a storefront, it signals a place for tea drinks and tea products.",
+      "jaAnswer": "オソルロク。韓国茶のお店",
+      "jaWrong": [
+        "靴店",
+        "地下鉄の入口"
+      ],
+      "jaSummary": "「오설록」はお茶のブランド。看板を見かけたら、お茶や関連商品のお店です。",
+      "mapSearchUrl": "https://map.naver.com/p/search/%EC%9D%B8%EC%82%AC%EB%8F%99%20%EC%98%A4%EC%84%A4%EB%A1%9D",
+      "addressVerified": false
+    },
+    {
+      "id": "sign_018",
+      "regionId": "insadong",
+      "korean": "전통찻집인사동",
+      "roman": "jeon-tong chat-jip in-sa-dong",
+      "enAnswer": "Insadong Traditional Tea House",
+      "enWrong": [
+        "A seafood market",
+        "A bank"
+      ],
+      "enSummary": "전통찻집 means traditional tea house. It is a useful sign to recognize while walking through Insadong.",
+      "jaAnswer": "仁寺洞の伝統茶屋",
+      "jaWrong": [
+        "魚市場",
+        "銀行"
+      ],
+      "jaSummary": "「전통찻집」は伝統茶屋という意味。仁寺洞を歩くときに覚えておきたい言葉です。",
+      "mapSearchUrl": "https://map.naver.com/p/search/%EC%9D%B8%EC%82%AC%EB%8F%99%20%EC%A0%84%ED%86%B5%EC%B0%BB%EC%A7%91%EC%9D%B8%EC%82%AC%EB%8F%99",
+      "addressVerified": false
+    },
+    {
+      "id": "sign_019",
+      "regionId": "insadong",
+      "korean": "인사동그집",
+      "roman": "in-sa-dong geu-jip",
+      "enAnswer": "Insadong Geujip, a restaurant",
+      "enWrong": [
+        "A ticket office",
+        "A pharmacy"
+      ],
+      "enSummary": "인사동그집 is the restaurant's name. 그집 has the friendly feel of 'that place' in everyday Korean.",
+      "jaAnswer": "仁寺洞クチプ。飲食店の名前",
+      "jaWrong": [
+        "チケット売り場",
+        "薬局"
+      ],
+      "jaSummary": "「인사동그집」は店名。「그집」には「あのお店」のような親しみやすい響きがあります。",
+      "mapSearchUrl": "https://map.naver.com/p/search/%EC%9D%B8%EC%82%AC%EB%8F%99%20%EC%9D%B8%EC%82%AC%EB%8F%99%EA%B7%B8%EC%A7%91",
+      "addressVerified": false
+    },
+    {
+      "id": "sign_020",
+      "regionId": "insadong",
+      "korean": "신옛찻집",
+      "roman": "sin-yet chat-jip",
+      "enAnswer": "Shin Yet Chatjip, a traditional tea house",
+      "enWrong": [
+        "A fried chicken shop",
+        "A clothing store"
+      ],
+      "enSummary": "찻집 is the word to notice: it means tea house. The rest distinguishes this particular shop.",
+      "jaAnswer": "シンイェッチャッチプ。伝統茶屋",
+      "jaWrong": [
+        "フライドチキン店",
+        "洋服店"
+      ],
+      "jaSummary": "「찻집」が茶屋を表します。前に付く言葉は、この店を区別する名前です。",
+      "mapSearchUrl": "https://map.naver.com/p/search/%EC%9D%B8%EC%82%AC%EB%8F%99%20%EC%8B%A0%EC%98%9B%EC%B0%BB%EC%A7%91",
+      "addressVerified": false
+    },
+    {
+      "id": "sign_021",
+      "regionId": "seongsu",
+      "korean": "대림창고",
+      "roman": "dae-rim chang-go",
+      "enAnswer": "Daelim Warehouse, a Seongsu venue",
+      "enWrong": [
+        "A public library",
+        "A pharmacy"
+      ],
+      "enSummary": "창고 means warehouse. The name is a reminder of Seongsu's older industrial streets.",
+      "jaAnswer": "大林倉庫。聖水の店舗・文化空間",
+      "jaWrong": [
+        "公共図書館",
+        "薬局"
+      ],
+      "jaSummary": "「창고」は倉庫。工場や倉庫の建物が残る聖水らしい店名です。",
+      "mapSearchUrl": "https://map.naver.com/p/search/%EC%84%B1%EC%88%98%20%EB%8C%80%EB%A6%BC%EC%B0%BD%EA%B3%A0",
+      "addressVerified": false
+    },
+    {
+      "id": "sign_022",
+      "regionId": "seongsu",
+      "korean": "자연도소금빵",
+      "roman": "ja-yeon-do so-geum-ppang",
+      "enAnswer": "Jayeondo, a salt-bread bakery",
+      "enWrong": [
+        "A seafood restaurant",
+        "A bicycle shop"
+      ],
+      "enSummary": "소금빵 means salt bread. The word tells you what this bakery is known for before you enter.",
+      "jaAnswer": "自然島塩パン。パン屋",
+      "jaWrong": [
+        "海鮮料理店",
+        "自転車店"
+      ],
+      "jaSummary": "「소금빵」は塩パン。看板だけでも、この店の看板商品が分かります。",
+      "mapSearchUrl": "https://map.naver.com/p/search/%EC%84%B1%EC%88%98%20%EC%9E%90%EC%97%B0%EB%8F%84%EC%86%8C%EA%B8%88%EB%B9%B5",
+      "addressVerified": false
+    },
+    {
+      "id": "sign_023",
+      "regionId": "seongsu",
+      "korean": "소문난성수감자탕",
+      "roman": "so-mun-nan seong-su gam-ja-tang",
+      "enAnswer": "Somunnan Seongsu Gamjatang, a pork-bone stew restaurant",
+      "enWrong": [
+        "A dessert cafe",
+        "A bookshop"
+      ],
+      "enSummary": "감자탕 is a hearty Korean pork-bone stew. The word on the sign identifies the main dish.",
+      "jaAnswer": "ソムンナン聖水カムジャタン。鍋料理店",
+      "jaWrong": [
+        "デザートカフェ",
+        "書店"
+      ],
+      "jaSummary": "「감자탕」は豚の背骨肉を煮込む韓国の鍋料理。店の名物を示す言葉です。",
+      "mapSearchUrl": "https://map.naver.com/p/search/%EC%84%B1%EC%88%98%20%EC%86%8C%EB%AC%B8%EB%82%9C%EC%84%B1%EC%88%98%EA%B0%90%EC%9E%90%ED%83%95",
+      "addressVerified": false
+    },
+    {
+      "id": "sign_024",
+      "regionId": "seongsu",
+      "korean": "성수족발",
+      "roman": "seong-su jok-bal",
+      "enAnswer": "Seongsu Jokbal, a braised pork-feet restaurant",
+      "enWrong": [
+        "A music venue",
+        "A tea shop"
+      ],
+      "enSummary": "족발 is braised pork feet, usually sliced and shared with sides. It is the main food word on this sign.",
+      "jaAnswer": "聖水チョッパル。豚足料理店",
+      "jaWrong": [
+        "ライブハウス",
+        "茶屋"
+      ],
+      "jaSummary": "「족발」は豚足を煮て切り分ける料理。韓国ではおかずと一緒に取り分けて食べます。",
+      "mapSearchUrl": "https://map.naver.com/p/search/%EC%84%B1%EC%88%98%20%EC%84%B1%EC%88%98%EC%A1%B1%EB%B0%9C",
+      "addressVerified": false
+    },
+    {
+      "id": "sign_025",
+      "regionId": "seongsu",
+      "korean": "뚝도지기",
+      "roman": "ttuk-do-ji-gi",
+      "enAnswer": "Ttukdojigi, a seafood pub",
+      "enWrong": [
+        "A health clinic",
+        "A shoe workshop"
+      ],
+      "enSummary": "The round 뚝도지기 sign and shell symbol point to a seafood place; the sign also mentions soju.",
+      "jaAnswer": "トゥクトジギ。海鮮料理とお酒の店",
+      "jaWrong": [
+        "診療所",
+        "靴の工房"
+      ],
+      "jaSummary": "丸い「뚝도지기」の看板と貝のマークが目印。店頭には焼酎の案内も見えます。",
+      "mapSearchUrl": "https://map.naver.com/p/search/%EC%84%B1%EC%88%98%20%EB%9A%9D%EB%8F%84%EC%A7%80%EA%B8%B0",
+      "addressVerified": false
+    }
+  ]
+}

@@ -15,7 +15,8 @@ import kotlinx.coroutines.sync.withLock
 import java.time.LocalDate
 import java.util.UUID
 
-enum class Page { SPLASH, LEARN, STUDY, SUMMARY, MY_SIGNS, DETAIL, SETTINGS, WALLET, HELP }
+enum class Page { SPLASH, LEARN, STUDY, SUMMARY, MY_SIGNS, DETAIL, SETTINGS, WALLET, HELP,
+    LOCAL_QUIZ, LOCAL_INFO, LOCAL_SUMMARY }
 enum class SignFilter { ALL, LEARNING, MASTERED }
 data class AppUiState(
     val page: Page = Page.SPLASH,
@@ -23,6 +24,7 @@ data class AppUiState(
     val wallet: Wallet = Wallet(),
     val prefs: Preferences = Preferences(),
     val study: StudyState? = null,
+    val local: LocalQuizSession? = null,
     val progress: Map<String, Progress> = emptyMap(),
     val search: String = "",
     val filter: SignFilter = SignFilter.ALL,
@@ -34,6 +36,13 @@ sealed interface UiEvent {
     data object FinishSplash : UiEvent
     data class Navigate(val page: Page) : UiEvent
     data class StartDeck(val deckId: String) : UiEvent
+    data class StartLocal(val regionId: String) : UiEvent
+    data class LocalChoose(val signId: String, val revision: Long, val optionIndex: Int) : UiEvent
+    data class LocalNext(val signId: String, val revision: Long) : UiEvent
+    data class LocalPrevious(val revision: Long) : UiEvent
+    data object LocalBackToQuiz : UiEvent
+    data object LocalClose : UiEvent
+    data object LocalReplay : UiEvent
     data class AskUnlock(val deckId: String) : UiEvent
     data class Unlock(val deckId: String) : UiEvent
     data object DismissUnlock : UiEvent
@@ -57,6 +66,8 @@ class AppController(
     private val walletStore: WalletPort,
     private val preferencesStore: PreferencesPort,
     private val audio: AudioPort,
+    val localCatalog: LocalCatalog,
+    private val localStore: LocalSessionPort,
     private val engine: StudyEngine = StudyEngine(StudyClock { LocalDate.now() }, IdSource { UUID.randomUUID().toString() }),
 ) : AndroidViewModel(application), EventSink {
     private val mutex = Mutex()
@@ -68,9 +79,13 @@ class AppController(
                 val p = preferencesStore.load()
                 val progress = if (p.keepProgress) studyStore.loadProgress() else emptyMap()
                 val session = if (p.keepProgress) studyStore.loadSession() else null
+                val local = if (p.keepProgress) localStore.load()?.takeIf { saved ->
+                    localCatalog.regions.any { it.id == saved.regionId } &&
+                        saved.signIds == localCatalog.inRegion(saved.regionId).map { it.id }
+                } else null
                 mutable.value = mutable.value.copy(loading = false, prefs = p,
                     wallet = walletStore.snapshot(), progress = progress,
-                    study = session?.let { StudyState(it, progress) })
+                    study = session?.let { StudyState(it, progress) }, local = local)
             }
         }
     }
@@ -116,6 +131,52 @@ class AppController(
                 preferencesStore.save(prefs)
                 mutable.value = current.copy(page = Page.STUDY, study = study, prefs = prefs)
             }
+            is UiEvent.StartLocal -> {
+                val ids = localCatalog.inRegion(event.regionId).map { it.id }
+                val session = LocalQuizEngine.start(event.regionId, ids, current.local)
+                if (current.prefs.keepProgress) localStore.save(session)
+                mutable.value = current.copy(page = Page.LOCAL_QUIZ, local = session)
+            }
+            is UiEvent.LocalChoose -> {
+                if (current.page != Page.LOCAL_QUIZ) return
+                val session = current.local ?: return
+                if (session.currentId != event.signId || session.revision != event.revision) return
+                val next = LocalQuizEngine.choose(session, event.signId, event.revision, event.optionIndex)
+                if (next == session && event.signId !in session.answers) return
+                if (next != session && current.prefs.keepProgress) localStore.save(next)
+                mutable.value = current.copy(page = Page.LOCAL_INFO, local = next)
+                if (current.prefs.autoPlay) playSignAudio(event.signId)
+            }
+            is UiEvent.LocalNext -> {
+                if (current.page != Page.LOCAL_INFO && current.page != Page.LOCAL_QUIZ) return
+                val session = current.local ?: return
+                val next = LocalQuizEngine.next(session, event.signId, event.revision)
+                if (next == session) return
+                if (current.prefs.keepProgress) localStore.save(next)
+                audio.stop()
+                mutable.value = current.copy(page = if (next.completed) Page.LOCAL_SUMMARY else Page.LOCAL_QUIZ, local = next)
+                if (next.completed) audio.playResult()
+            }
+            is UiEvent.LocalPrevious -> {
+                if (current.page != Page.LOCAL_QUIZ) return
+                val session = current.local ?: return
+                val next = LocalQuizEngine.previous(session, event.revision)
+                if (next != session) {
+                    if (current.prefs.keepProgress) localStore.save(next)
+                    audio.stop()
+                    mutable.value = current.copy(local = next)
+                }
+            }
+            UiEvent.LocalBackToQuiz -> if (current.page == Page.LOCAL_INFO) {
+                audio.stop(); mutable.value = current.copy(page = Page.LOCAL_QUIZ)
+            }
+            UiEvent.LocalClose -> { audio.stop(); mutable.value = current.copy(page = Page.LEARN) }
+            UiEvent.LocalReplay -> {
+                val old = current.local ?: return
+                val next = LocalQuizEngine.start(old.regionId, old.signIds, null)
+                if (current.prefs.keepProgress) localStore.save(next)
+                audio.stop(); mutable.value = current.copy(page = Page.LOCAL_QUIZ, local = next)
+            }
             is UiEvent.Study -> {
                 val s = current.study ?: return
                 val envelope = EventEnvelope(UUID.randomUUID().toString(), event.expectedSessionId, event.expectedRevision,
@@ -131,18 +192,21 @@ class AppController(
             is UiEvent.SetPreferences -> {
                 val turningOff = current.prefs.keepProgress && !event.preferences.keepProgress
                 val nextPreferences = if (turningOff) event.preferences.copy(lastCompletedDay = 0, dailyCompletions = 0) else event.preferences
-                if (turningOff) studyStore.clearProgress()
+                if (turningOff) { studyStore.clearProgress(); localStore.clear() }
                 if (!current.prefs.keepProgress && nextPreferences.keepProgress) current.study?.let { studyStore.save(it) }
+                if (!current.prefs.keepProgress && nextPreferences.keepProgress) current.local?.let { localStore.save(it) }
                 preferencesStore.save(nextPreferences)
                 mutable.value = current.copy(prefs = nextPreferences,
                     progress = if (turningOff) emptyMap() else current.progress,
-                    study = if (turningOff) null else current.study)
+                    study = if (turningOff) null else current.study,
+                    local = if (turningOff) null else current.local)
             }
             UiEvent.ResetProgress -> {
                 studyStore.clearProgress()
+                localStore.clear()
                 val resetPrefs = current.prefs.copy(lastCompletedDay = 0, dailyCompletions = 0)
                 preferencesStore.save(resetPrefs)
-                mutable.value = current.copy(progress = emptyMap(), study = null, prefs = resetPrefs, page = Page.SETTINGS,
+                mutable.value = current.copy(progress = emptyMap(), study = null, local = null, prefs = resetPrefs, page = Page.SETTINGS,
                     message = if (japanese) "学習記録を消去しました" else "Learning progress reset")
             }
             UiEvent.PreviewVoice -> playSignAudio("subway")

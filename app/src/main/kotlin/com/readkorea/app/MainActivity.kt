@@ -20,7 +20,8 @@ class MainActivity : ComponentActivity() {
                 val db = Room.databaseBuilder(applicationContext, AppDatabase::class.java, "read-korea.db")
                     .addMigrations(AppDatabase.MIGRATION_1_2).build()
                 return AppController(application, Catalog(applicationContext), RoomStudyStore(db),
-                    RoomWallet(db), AppPreferences(applicationContext), OfflineAudio(applicationContext)) as T
+                    RoomWallet(db), AppPreferences(applicationContext), OfflineAudio(applicationContext),
+                    LocalCatalog(applicationContext), DataStoreLocalSession(applicationContext)) as T
             }
         })[AppController::class.java]
         controller = appController

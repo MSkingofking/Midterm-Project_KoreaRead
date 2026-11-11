@@ -12,7 +12,10 @@ class OfflineAudio(private val context: Context) : AudioPort {
         AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
             .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build()).build()
     private val resultId: Int = context.assets.openFd("audio/result.wav").use { pool.load(it, 1) }
-    override fun playPronunciation(signId: String, voice: String) = play("audio/${if (voice == "male") "male" else "female"}/$signId.mp3")
+    override fun playPronunciation(signId: String, voice: String): Boolean {
+        val root = if (signId.startsWith("sign_")) "audio/local" else "audio"
+        return play("$root/${if (voice == "male") "male" else "female"}/$signId.mp3")
+    }
     override fun playResult() { stop(); pool.play(resultId, 1f, 1f, 1, 0, 1f) }
     private fun play(path: String): Boolean {
         stop()
