@@ -30,7 +30,7 @@ internal fun tx(ja: Boolean, en: String, jp: String) = if (ja) jp else en
 
 @Composable fun ReadKoreaApp(controller: AppController) {
     val state by controller.state.collectAsState()
-    val ja = controller.japanese
+    val ja = controller.isJapanese(state.prefs.language)
     val send = controller::send
     MaterialTheme(colorScheme = lightColorScheme(primary = Blue, secondary = Red,
         background = Pale, surface = Color.White, onSurface = Navy)) {

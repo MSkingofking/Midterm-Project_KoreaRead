@@ -14,6 +14,7 @@ import androidx.compose.ui.test.swipe
 import androidx.compose.ui.geometry.Offset
 import org.junit.Rule
 import org.junit.Test
+import org.junit.Assert.assertSame
 
 class LaunchSmokeTest {
     @get:Rule
@@ -26,6 +27,21 @@ class LaunchSmokeTest {
         compose.onNodeWithTag("tab_my_signs").assertIsDisplayed()
         compose.onNodeWithTag("tab_settings").assertIsDisplayed()
         compose.onNodeWithText("Themes").assertIsDisplayed()
+    }
+
+    @Test
+    fun switchingToJapaneseKeepsTheSameSettingsActivity() {
+        compose.waitUntil(10000) { compose.onAllNodesWithTag("tab_settings").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("tab_settings").performClick()
+        val activity = compose.activity
+        compose.onNodeWithText("English").performClick()
+        compose.waitUntil(10000) { compose.onAllNodesWithText("Settings").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("日本語").performClick()
+        compose.waitUntil(10000) { compose.onAllNodesWithText("表示言語").fetchSemanticsNodes().isNotEmpty() }
+        assertSame(activity, compose.activity)
+        compose.onNodeWithText("English").performClick()
+        compose.waitUntil(10000) { compose.onAllNodesWithText("Language").fetchSemanticsNodes().isNotEmpty() }
+        assertSame(activity, compose.activity)
     }
 
     @Test
@@ -72,14 +88,14 @@ class LaunchSmokeTest {
         compose.onNodeWithContentDescription("Next card").performTouchInput {
             swipe(Offset(center.x, center.y), Offset(center.x - 180f, center.y), durationMillis = 300)
         }
-        compose.onNodeWithText("1 of 10").assertIsDisplayed()
+        compose.onNodeWithText("1/10").assertIsDisplayed()
         compose.onNodeWithTag("card_swipe_area").performTouchInput {
             swipe(Offset(center.x, center.y), Offset(center.x - 300f, center.y), durationMillis = 300)
         }
-        compose.waitUntil(10000) { compose.onAllNodesWithText("2 of 10").fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(10000) { compose.onAllNodesWithText("2/10").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithContentDescription("Previous card").performClick()
-        compose.waitUntil(10000) { compose.onAllNodesWithText("1 of 10").fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithText("1 of 10").assertIsDisplayed()
+        compose.waitUntil(10000) { compose.onAllNodesWithText("1/10").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("1/10").assertIsDisplayed()
         repeat(10) {
             compose.waitUntil(10000) { compose.onAllNodesWithText("Tap to reveal the answer").fetchSemanticsNodes().isNotEmpty() }
             compose.onNodeWithText("Tap to reveal the answer").performClick()
@@ -88,7 +104,7 @@ class LaunchSmokeTest {
         }
         compose.waitUntil(10000) { compose.onAllNodesWithText("10 signs complete").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText("Undo last choice").performClick()
-        compose.waitUntil(10000) { compose.onAllNodesWithText("10 of 10").fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(10000) { compose.onAllNodesWithText("10/10").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithContentDescription("Next card").performClick()
         compose.waitUntil(10000) { compose.onAllNodesWithText("10 signs complete").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText("Back to Learn").performClick()

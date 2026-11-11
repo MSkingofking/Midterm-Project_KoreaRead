@@ -89,7 +89,8 @@ class AppController(
             }
         }
     }
-    val japanese: Boolean get() = preferencesStore.isJapanese(mutable.value.prefs.language)
+    fun isJapanese(choice: String): Boolean = preferencesStore.isJapanese(choice)
+    val japanese: Boolean get() = isJapanese(mutable.value.prefs.language)
     fun playSignAudio(id: String) {
         if (!audio.playPronunciation(id, mutable.value.prefs.voice)) mutable.value = mutable.value.copy(
             message = if (japanese) "音声を再生できません" else "Audio is unavailable")
