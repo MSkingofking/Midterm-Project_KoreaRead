@@ -26,8 +26,9 @@ const meta=id=>PHOTO_META.find(x=>x.id===id);
 const photoCredit=m=>m?.source?`<a href="${esc(m.source)}" target="_blank" rel="noopener noreferrer">${esc(m.creator)} · ${esc(m.license)} ↗</a>`:esc(t('userPhoto'));
 const name=s=>state.locale==='ja'&&s.ja?s.ja:s.title;
 const location=c=>{const m=meta(c.id);if(Number.isFinite(c.placeLat)&&Number.isFinite(c.placeLon))return {lat:c.placeLat,lon:c.placeLon,precision:'place'};if(Number.isFinite(m?.lat)&&Number.isFinite(m?.lon))return {lat:m.lat,lon:m.lon,precision:'photo'};return null};
-const mapUrl=c=>{const loc=location(c);const q=loc?`${loc.lat},${loc.lon}`:`${c.place} ${stage(c.stage).ko} 서울`;return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`};
-const ratingUrl=c=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.place+' '+stage(c.stage).ko+' Seoul')}`;
+const googleMapsSearch=q=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+const mapUrl=c=>{if(c.mapsQuery)return googleMapsSearch(c.mapsQuery);const loc=location(c);return googleMapsSearch(loc?`${loc.lat},${loc.lon}`:`${c.place} ${stage(c.stage).ko} 서울`)};
+const ratingUrl=c=>googleMapsSearch(c.mapsQuery||`${c.place} ${stage(c.stage).ko} Seoul`);
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch{toast('Could not save this preview on this device.')}}
 function toast(message){const el=$('#toast');if(!el)return;el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2700)}
 function hideToast(){clearTimeout(toastTimer);$('#toast')?.classList.remove('show')}

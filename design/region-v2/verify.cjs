@@ -18,6 +18,10 @@ async function main(){
   assert.equal(await page.evaluate(()=>new Set(Object.values(PHOTO_DATA)).size),23);
   assert.equal(await page.evaluate(()=>PHOTO_META.filter(p=>p.source?.startsWith('https://commons.wikimedia.org/')&&p.license).length),16);
   assert.equal(await page.evaluate(()=>PHOTO_META.filter(p=>p.sourceType==='user'&&!p.source).length),7);
+  assert.deepEqual(await page.evaluate(()=>ReadKoreaRegionPreview.getCards().filter(c=>c.mapsQuery).map(c=>c.mapsQuery)),[
+   '명동교자 명동 서울','하동관 명동 서울','충무김밥 명동 서울','명동돈가스 서울',
+   '미성옥 명동 서울','명동함흥면옥 서울','영양센터 명동 서울'
+  ]);
   assert.equal(await page.locator('.stage-card').count(),8);
   assert.match(await page.locator('.hero').innerText(),/11 real sign photos/);
   assert.doesNotMatch(await page.locator('.hero').innerText(),/20 planned/);
@@ -61,7 +65,11 @@ async function main(){
     await page.screenshot({path:path.join(__dirname,'qa-user-photo-quiz.png')});
    }
    await page.locator('.choice').first().click();
-   if(i===4){assert.match(await page.locator('.info-source').innerText(),/Photo supplied for this preview/);await page.screenshot({path:path.join(__dirname,'qa-user-photo-info.png')});}
+   if(i===4){
+    assert.match(await page.locator('.info-source').innerText(),/Photo supplied for this preview/);
+    assert.deepEqual(await page.locator('.info-sheet a[href*="google.com/maps"]').evaluateAll(links=>links.map(a=>new URL(a.href).searchParams.get('query'))),['명동교자 명동 서울','명동교자 명동 서울']);
+    await page.screenshot({path:path.join(__dirname,'qa-user-photo-info.png')});
+   }
    await page.locator('.info-sheet [data-action="next"]').click();
   }
   assert.equal(await page.evaluate(()=>ReadKoreaRegionPreview.getScreen()),'summary');
