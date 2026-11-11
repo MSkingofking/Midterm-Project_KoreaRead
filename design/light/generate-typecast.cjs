@@ -2,11 +2,17 @@ const fs=require('node:fs');
 const path=require('node:path');
 const {TypecastClient}=require('../tools/node_modules/@neosapience/typecast-js');
 
-const signs=JSON.parse(fs.readFileSync(path.join(__dirname,'signs.json'),'utf8'));
+const collection=process.argv.find(arg=>arg.startsWith('--collection='))?.slice(13)||'theme';
+if(!['theme','local'].includes(collection))throw Error('Use --collection=theme or --collection=local.');
+const signs=collection==='local'
+ ?JSON.parse(fs.readFileSync(path.join(__dirname,'../local-quiz/source/korean_signs_codex/signs.json'),'utf8')).map(sign=>({id:sign.id,text:sign.store_name}))
+ :JSON.parse(fs.readFileSync(path.join(__dirname,'signs.json'),'utf8'));
 const gender=process.argv.find(arg=>arg.startsWith('--gender='))?.slice(9)||'male';
 if(!['male','female'].includes(gender))throw Error('Use --gender=male or --gender=female.');
-const outputDir=path.join(__dirname,'audio','typecast',gender==='male'?'':'female');
+const baseAudioDir=path.join(__dirname,'audio','typecast');
+const outputDir=collection==='local'?path.join(baseAudioDir,'local',gender):path.join(baseAudioDir,gender==='male'?'':'female');
 const manifestPath=path.join(outputDir,'manifest.json');
+const existingVoiceManifestPath=path.join(baseAudioDir,gender==='male'?'':'female','manifest.json');
 const model='ssfm-v30';
 const attribution={source:'api-page',generatedBy:'codex'};
 const dryRun=process.argv.includes('--dry-run');
@@ -21,7 +27,8 @@ function chooseSigns(){
 }
 
 async function voiceId(client,manifest){
- const requested=process.env[`TYPECAST_${gender.toUpperCase()}_VOICE_ID`]?.trim()||process.env.TYPECAST_VOICE_ID?.trim()||Object.values(manifest).find(entry=>entry.voice_id)?.voice_id;
+ const existingVoiceManifest=fs.existsSync(existingVoiceManifestPath)?JSON.parse(fs.readFileSync(existingVoiceManifestPath,'utf8')):{};
+ const requested=process.env[`TYPECAST_${gender.toUpperCase()}_VOICE_ID`]?.trim()||process.env.TYPECAST_VOICE_ID?.trim()||Object.values(manifest).find(entry=>entry.voice_id)?.voice_id||Object.values(existingVoiceManifest).find(entry=>entry.voice_id)?.voice_id;
  if(requested){
   const voice=await client.getVoiceV3(requested);
   if(!voice.models?.some(modelInfo=>modelInfo.version===model))throw Error(`Voice ${requested} does not support ${model}`);
@@ -45,7 +52,7 @@ async function voiceId(client,manifest){
 async function main(){
  const selected=chooseSigns();
  const missing=selected.filter(sign=>force||!fs.existsSync(path.join(outputDir,sign.id+'.mp3')));
- console.log(`${signs.length} cards; ${missing.length} ${gender} Typecast MP3 file(s) to generate${dryRun?' (dry run)':''}.`);
+ console.log(`${signs.length} ${collection} cards; ${missing.length} ${gender} Typecast MP3 file(s) to generate${dryRun?' (dry run)':''}.`);
  if(dryRun||missing.length===0)return;
  const key=process.env.TYPECAST_API_KEY?.trim();
  if(!key)throw Error('TYPECAST_API_KEY is missing. Set it as an environment variable; do not put it in HTML or source code.');

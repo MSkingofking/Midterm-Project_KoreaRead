@@ -33,10 +33,14 @@ const localCopy=JSON.parse(fs.readFileSync(path.join(__dirname,'local-content.js
 const localSigns=localSource.map(item=>{
  const copy=localCopy[item.id];
  const file=path.resolve(localRoot,item.image_path);
+ const localAudio=Object.fromEntries(['male','female'].map(gender=>{
+  const audioFile=path.join(__dirname,'audio','typecast','local',gender,item.id+'.mp3');
+  return [gender,fs.existsSync(audioFile)?dataFile(audioFile,'audio/mpeg'):null];
+ }));
  if(!file.startsWith(localRoot+path.sep)||!fs.existsSync(file))throw Error(`Missing Local photo: ${item.id}`);
  if(!copy?.roman||!copy.answer||copy.wrong?.length!==2||!copy.summary)throw Error(`Missing Local quiz copy: ${item.id}`);
  if(!item.map_search_url?.startsWith('https://map.naver.com/p/search/'))throw Error(`Invalid Local review link: ${item.id}`);
- return {...item,...copy,image:'local-quiz/source/korean_signs_codex/'+item.image_path.replace(/\\/g,'/')};
+ return {...item,...copy,image:'local-quiz/source/korean_signs_codex/'+item.image_path.replace(/\\/g,'/'),audio:localAudio};
 });
 if(localSigns.length!==25||new Set(localSigns.map(item=>item.id)).size!==25||Object.keys(localCopy).length!==25)throw Error('Expected 25 distinct Local quiz cards');
 const deckPhotos=Object.fromEntries(decks.map(deck=>{

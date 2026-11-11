@@ -8,6 +8,11 @@ const {chromium}=require('../tools/node_modules/playwright');
 (async()=>{
  const browser=await chromium.launch({channel:'msedge',headless:true});
  const page=await browser.newPage({viewport:{width:900,height:1000}});
+ await page.addInitScript(()=>{
+  window.__spoken=[];
+  window.SpeechSynthesisUtterance=class{constructor(text){this.text=text;}};
+  Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{cancel(){},getVoices(){return [{lang:'ko-KR',name:'Test Korean voice'}];},speak(utterance){window.__spoken.push({text:utterance.text,lang:utterance.lang});}}});
+ });
  const errors=[];page.on('pageerror',error=>errors.push(error.message));
  try{
   await page.goto(pathToFileURL(path.join(__dirname,'../CP-002-간판한국어-인터렉션.html')).href);
@@ -37,6 +42,20 @@ const {chromium}=require('../tools/node_modules/playwright');
     await page.locator('[data-local-choice]').nth(index===0?1:0).click();
     if(region==='myeongdong'&&index===0)await page.screenshot({path:path.join(os.tmpdir(),'signswipe-local-qa/local-info.png')});
     assert.equal(await page.evaluate(()=>SignSwipePreview.getScreen()),'localInfo');
+    assert.equal(await page.getByRole('button',{name:'Listen to sign pronunciation'}).count(),1);
+    if(region==='myeongdong'&&index===0){
+     const typecastReady=await page.evaluate(()=>Boolean(LOCAL_SIGNS[0].audio?.male));
+     const before=await page.evaluate(()=>window.__spoken.length);
+     await page.getByRole('button',{name:'Listen to sign pronunciation'}).click();
+     const spoken=await page.evaluate(()=>window.__spoken);
+     if(typecastReady){
+      assert.equal(spoken.length,before);
+      assert.ok(await page.evaluate(()=>LOCAL_SIGNS[0].audio.male.startsWith('data:audio/mpeg;base64,')));
+     }else{
+      assert.equal(spoken.length,before+1);
+      assert.deepEqual(spoken.at(-1),{text:'명동교자',lang:'ko-KR'});
+     }
+    }
     const info=page.locator('.local-info-page');
     assert.ok((await info.innerText()).includes('Pronunciation'));
     assert.ok((await info.innerText()).includes('ABOUT THIS SHOP'));
