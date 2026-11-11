@@ -19,6 +19,7 @@ for(const [key,name] of Object.entries(sourceNames))referenceDocs[key]=parseHTML
 const homeHero=refImage(referenceDocs.home.querySelector('main img')?.getAttribute('src'));
 const brandMark=dataFile(path.join(__dirname,'assets','brand-sign.png'),'image/png');
 const launchMark=dataFile(path.join(__dirname,'assets','read-korea-launch.png'),'image/png');
+const seoulLocalPhoto=dataFile(path.join(__dirname,'assets','seoul-local.jpg'),'image/jpeg');
 const originalPhoto=key=>dataFile(path.join(__dirname,'../assets',key+'.jpg'),'image/jpeg');
 const decks=JSON.parse(fs.readFileSync(path.join(__dirname,'decks.json'),'utf8'));
 const signs=JSON.parse(fs.readFileSync(path.join(__dirname,'signs.json'),'utf8')).map(sign=>{
@@ -94,6 +95,6 @@ fonts+=`.material-symbols-outlined{font-family:'Material Symbols Outlined'!impor
 const styles=fs.readFileSync(path.join(__dirname,'tailwind.css'),'utf8')+fonts+fs.readFileSync(path.join(__dirname,'frame.css'),'utf8');
 const escapeScript=data=>JSON.stringify(data).replace(/</g,'\\u003c').replace(/\u2028|\u2029/g,'');
 const app=fs.readFileSync(path.join(__dirname,'app.js'),'utf8');
-const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f8fafc"><title>SignSwipe Korea · Light Mobile Demo</title><style>${styles}</style></head><body><div class="stage"><div class="frame-wrap"><div class="frame"><main id="app" aria-label="SignSwipe Korea"></main><div id="launch-splash" class="launch-splash" role="status" aria-label="Read Korea is opening"><img src="${launchMark}" alt="Read Korea"></div><div id="toast" class="toast" role="status" aria-live="polite"></div></div></div></div><script>const SCREENS=${escapeScript(screens)};const DECKS=${escapeScript(decks)};const DECK_PHOTOS=${escapeScript(deckPhotos)};const SIGN_PHOTOS=${escapeScript(signPhotos)};const SIGNS=${escapeScript(signs)};${app}</script></body></html>`;
+const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f8fafc"><title>SignSwipe Korea · Light Mobile Demo</title><style>${styles}</style></head><body><div class="stage"><div class="frame-wrap"><div class="frame"><main id="app" aria-label="SignSwipe Korea"></main><div id="launch-splash" class="launch-splash" role="status" aria-label="Read Korea is opening"><img src="${launchMark}" alt="Read Korea"></div><div id="toast" class="toast" role="status" aria-live="polite"></div></div></div></div><script>const SCREENS=${escapeScript(screens)};const DECKS=${escapeScript(decks)};const DECK_PHOTOS=${escapeScript(deckPhotos)};const SIGN_PHOTOS=${escapeScript(signPhotos)};const SIGNS=${escapeScript(signs)};const SEOUL_LOCAL_PHOTO=${escapeScript(seoulLocalPhoto)};${app}</script></body></html>`;
 const output=path.join(__dirname,'../korean-signs.html');fs.writeFileSync(output,html);
 console.log(`Built ${output}, ${signs.length} signs, ${Object.keys(screens).length} screens, ${(Buffer.byteLength(html)/1048576).toFixed(2)} MB`);
