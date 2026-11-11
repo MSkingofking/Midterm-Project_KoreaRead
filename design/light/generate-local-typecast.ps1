@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$Id,
     [ValidateSet('male', 'female', 'both')][string]$Gender = 'both',
     [switch]$Force

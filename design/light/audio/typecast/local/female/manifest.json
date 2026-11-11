@@ -1,0 +1,227 @@
+{
+  "sign_001": {
+    "text": "명동교자",
+    "voice_id": "tc_637cbfeef7f00f21e8a1c6c8",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "sign_002": {
+    "text": "하동관",
+    "voice_id": "tc_637cbfeef7f00f21e8a1c6c8",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "sign_003": {
+    "text": "충무김밥",
+    "voice_id": "tc_637cbfeef7f00f21e8a1c6c8",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "sign_004": {
+    "text": "명동돈가스",
+    "voice_id": "tc_637cbfeef7f00f21e8a1c6c8",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "sign_005": {
+    "text": "미성옥",
+    "voice_id": "tc_637cbfeef7f00f21e8a1c6c8",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "sign_006": {
+    "text": "명동함흥면옥",
+    "voice_id": "tc_637cbfeef7f00f21e8a1c6c8",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "sign_007": {
+    "text": "영양센터",
+    "voice_id": "tc_637cbfeef7f00f21e8a1c6c8",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "sign_008": {
+    "text": "홍대조폭떡볶이",
+    "voice_id": "tc_637cbfeef7f00f21e8a1c6c8",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "sign_009": {
+    "text": "미미네",
+    "voice_id": "tc_637cbfeef7f00f21e8a1c6c8",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "sign_010": {
+    "text": "교도리",
+    "voice_id": "tc_637cbfeef7f00f21e8a1c6c8",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "sign_011": {
+    "text": "홍콩반점0410",
+    "voice_id": "tc_637cbfeef7f00f21e8a1c6c8",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "sign_012": {
+    "text": "감나무집기사식당",
+    "voice_id": "tc_637cbfeef7f00f21e8a1c6c8",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "sign_013": {
+    "text": "신미경홍대닭갈비",
+    "voice_id": "tc_637cbfeef7f00f21e8a1c6c8",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "sign_014": {
+    "text": "지대방",
+    "voice_id": "tc_637cbfeef7f00f21e8a1c6c8",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "sign_015": {
+    "text": "인사동마늘보쌈",
+    "voice_id": "tc_637cbfeef7f00f21e8a1c6c8",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "sign_016": {
+    "text": "꽃밥에피다",
+    "voice_id": "tc_637cbfeef7f00f21e8a1c6c8",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "sign_017": {
+    "text": "오설록",
+    "voice_id": "tc_637cbfeef7f00f21e8a1c6c8",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "sign_018": {
+    "text": "전통찻집인사동",
+    "voice_id": "tc_637cbfeef7f00f21e8a1c6c8",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "sign_019": {
+    "text": "인사동그집",
+    "voice_id": "tc_637cbfeef7f00f21e8a1c6c8",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "sign_020": {
+    "text": "신옛찻집",
+    "voice_id": "tc_637cbfeef7f00f21e8a1c6c8",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "sign_021": {
+    "text": "대림창고",
+    "voice_id": "tc_637cbfeef7f00f21e8a1c6c8",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "sign_022": {
+    "text": "자연도소금빵",
+    "voice_id": "tc_637cbfeef7f00f21e8a1c6c8",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "sign_023": {
+    "text": "소문난성수감자탕",
+    "voice_id": "tc_637cbfeef7f00f21e8a1c6c8",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "sign_024": {
+    "text": "성수족발",
+    "voice_id": "tc_637cbfeef7f00f21e8a1c6c8",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  },
+  "sign_025": {
+    "text": "뚝도지기",
+    "voice_id": "tc_637cbfeef7f00f21e8a1c6c8",
+    "model": "ssfm-v30",
+    "format": "mp3",
+    "duration": null,
+    "source": "api-page",
+    "generated_by": "codex"
+  }
+}
