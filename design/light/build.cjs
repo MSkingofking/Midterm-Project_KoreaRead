@@ -39,7 +39,7 @@ const localSigns=localSource.map(item=>{
  }));
  if(!file.startsWith(localRoot+path.sep)||!fs.existsSync(file))throw Error(`Missing Local photo: ${item.id}`);
  if(!copy?.roman||!copy.answer||copy.wrong?.length!==2||!copy.summary)throw Error(`Missing Local quiz copy: ${item.id}`);
- if(!item.map_search_url?.startsWith('https://map.naver.com/p/search/'))throw Error(`Invalid Local review link: ${item.id}`);
+ if(!item.map_search_url?.startsWith('https://www.google.com/maps/search/?api=1&query='))throw Error(`Invalid Local review link: ${item.id}`);
  return {...item,...copy,image:'local-quiz/source/korean_signs_codex/'+item.image_path.replace(/\\/g,'/'),audio:localAudio};
 });
 if(localSigns.length!==25||new Set(localSigns.map(item=>item.id)).size!==25||Object.keys(localCopy).length!==25)throw Error('Expected 25 distinct Local quiz cards');

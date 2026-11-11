@@ -60,7 +60,9 @@ const {chromium}=require('../tools/node_modules/playwright');
     assert.ok((await info.innerText()).includes('Pronunciation'));
     assert.ok((await info.innerText()).includes('ABOUT THIS SHOP'));
     assert.ok((await info.innerText()).includes('VISITOR REVIEWS'));
-    assert.ok((await info.locator('a').first().getAttribute('href')).startsWith('https://map.naver.com/p/search/'));
+    assert.ok((await info.innerText()).includes('Google Maps'));
+    for(const anchor of await info.locator('a').all())
+     assert.ok((await anchor.getAttribute('href')).startsWith('https://www.google.com/maps/search/?api=1&query='));
     if(index===0){
      const state=await page.evaluate(()=>SignSwipePreview.getState());
      assert.ok(state.localSession.answers[state.localSession.ids[index]]);

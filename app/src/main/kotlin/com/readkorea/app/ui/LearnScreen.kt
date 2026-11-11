@@ -32,7 +32,7 @@ import java.time.LocalDate
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)) {
         Spacer(Modifier.height(16.dp))
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            AssetImage("logo.png", Modifier.width(150.dp).height(68.dp), ContentScale.Fit, "Read Korea")
+            AssetImage("home-logo.png", Modifier.size(74.dp), ContentScale.Fit, "Read Korea")
             Spacer(Modifier.weight(1f))
             OutlinedButton(onClick = { send(UiEvent.Navigate(Page.WALLET)) }) { Text("◉ ${state.wallet.balance}") }
         }

@@ -18,7 +18,7 @@
         "地下鉄の駅"
       ],
       "jaSummary": "「明洞餃子」は店名です。餃子の文字を目印に、麺料理やマンドゥを出す店だと分かります。",
-      "mapSearchUrl": "https://map.naver.com/p/search/%EB%AA%85%EB%8F%99%20%EB%AA%85%EB%8F%99%EA%B5%90%EC%9E%90",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%EB%AA%85%EB%8F%99%EA%B5%90%EC%9E%90%20%EB%AA%85%EB%8F%99%20%EC%84%9C%EC%9A%B8",
       "addressVerified": false
     },
     {
@@ -38,7 +38,7 @@
         "靴の修理店"
       ],
       "jaSummary": "縦の看板には「하동관」とあります。そばに見える「곰탕」は、牛肉の澄んだスープ料理です。",
-      "mapSearchUrl": "https://map.naver.com/p/search/%EB%AA%85%EB%8F%99%20%ED%95%98%EB%8F%99%EA%B4%80",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%ED%95%98%EB%8F%99%EA%B4%80%20%EB%AA%85%EB%8F%99%20%EC%84%9C%EC%9A%B8",
       "addressVerified": false
     },
     {
@@ -58,7 +58,7 @@
         "洋服店"
       ],
       "jaSummary": "「충무김밥」は、ご飯を海苔で巻いた一口サイズのキンパ。おかずと一緒に食べることが多い料理です。",
-      "mapSearchUrl": "https://map.naver.com/p/search/%EB%AA%85%EB%8F%99%20%EC%B6%A9%EB%AC%B4%EA%B9%80%EB%B0%A5",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%EC%B6%A9%EB%AC%B4%EA%B9%80%EB%B0%A5%20%EB%AA%85%EB%8F%99%20%EC%84%9C%EC%9A%B8",
       "addressVerified": false
     },
     {
@@ -78,7 +78,7 @@
         "薬局"
       ],
       "jaSummary": "「돈가스」は韓国で親しまれるとんかつのこと。店名にも料理名が入っています。",
-      "mapSearchUrl": "https://map.naver.com/p/search/%EB%AA%85%EB%8F%99%20%EB%AA%85%EB%8F%99%EB%8F%88%EA%B0%80%EC%8A%A4",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%EB%AA%85%EB%8F%99%EB%8F%88%EA%B0%80%EC%8A%A4%20%EB%AA%85%EB%8F%99%20%EC%84%9C%EC%9A%B8",
       "addressVerified": false
     },
     {
@@ -98,7 +98,7 @@
         "文房具店"
       ],
       "jaSummary": "黄色い看板の「설렁탕」は、牛骨をじっくり煮込んだ白いスープ料理です。",
-      "mapSearchUrl": "https://map.naver.com/p/search/%EB%AA%85%EB%8F%99%20%EB%AF%B8%EC%84%B1%EC%98%A5",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%EB%AF%B8%EC%84%B1%EC%98%A5%20%EB%AA%85%EB%8F%99%20%EC%84%9C%EC%9A%B8",
       "addressVerified": false
     },
     {
@@ -118,7 +118,7 @@
         "ホテル"
       ],
       "jaSummary": "青い看板にある「면옥」は、韓国の麺料理店の名前によく使われます。",
-      "mapSearchUrl": "https://map.naver.com/p/search/%EB%AA%85%EB%8F%99%20%EB%AA%85%EB%8F%99%ED%95%A8%ED%9D%A5%EB%A9%B4%EC%98%A5",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%EB%AA%85%EB%8F%99%ED%95%A8%ED%9D%A5%EB%A9%B4%EC%98%A5%20%EB%AA%85%EB%8F%99%20%EC%84%9C%EC%9A%B8",
       "addressVerified": false
     },
     {
@@ -138,7 +138,7 @@
         "デパート"
       ],
       "jaSummary": "「영양센터」は店名。医療施設のように見えますが、店頭のメニューには鶏料理が並びます。",
-      "mapSearchUrl": "https://map.naver.com/p/search/%EB%AA%85%EB%8F%99%20%EC%98%81%EC%96%91%EC%84%BC%ED%84%B0",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%EC%98%81%EC%96%91%EC%84%BC%ED%84%B0%20%EB%AA%85%EB%8F%99%20%EC%84%9C%EC%9A%B8",
       "addressVerified": false
     },
     {
@@ -158,7 +158,7 @@
         "焼き魚のお店"
       ],
       "jaSummary": "「떡볶이」は甘辛いソースで食べる餅料理。店名の中でも覚えやすい料理名です。",
-      "mapSearchUrl": "https://map.naver.com/p/search/%ED%99%8D%EB%8C%80%20%ED%99%8D%EB%8C%80%EC%A1%B0%ED%8F%AD%EB%96%A1%EB%B3%B6%EC%9D%B4",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%ED%99%8D%EB%8C%80%EC%A1%B0%ED%8F%AD%EB%96%A1%EB%B3%B6%EC%9D%B4%20%ED%99%8D%EB%8C%80%20%EC%84%9C%EC%9A%B8",
       "addressVerified": false
     },
     {
@@ -178,7 +178,7 @@
         "パン屋"
       ],
       "jaSummary": "「미미네」は店名です。周りのメニューも見て、気軽に食事できる店だと確かめましょう。",
-      "mapSearchUrl": "https://map.naver.com/p/search/%ED%99%8D%EB%8C%80%20%EB%AF%B8%EB%AF%B8%EB%84%A4",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%EB%AF%B8%EB%AF%B8%EB%84%A4%20%ED%99%8D%EB%8C%80%20%EC%84%9C%EC%9A%B8",
       "addressVerified": false
     },
     {
@@ -198,7 +198,7 @@
         "カメラ店"
       ],
       "jaSummary": "丸い照明の文字は「교도리」。行き先案内ではなく、お店の名前です。",
-      "mapSearchUrl": "https://map.naver.com/p/search/%ED%99%8D%EB%8C%80%20%EA%B5%90%EB%8F%84%EB%A6%AC",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%EA%B5%90%EB%8F%84%EB%A6%AC%20%ED%99%8D%EB%8C%80%20%EC%84%9C%EC%9A%B8",
       "addressVerified": false
     },
     {
@@ -218,7 +218,7 @@
         "靴店"
       ],
       "jaSummary": "「반점」は韓国式中華料理店の名前によく登場します。「0410」もブランド名の一部です。",
-      "mapSearchUrl": "https://map.naver.com/p/search/%ED%99%8D%EB%8C%80%20%ED%99%8D%EC%BD%A9%EB%B0%98%EC%A0%900410",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%ED%99%8D%EC%BD%A9%EB%B0%98%EC%A0%900410%20%ED%99%8D%EB%8C%80%20%EC%84%9C%EC%9A%B8",
       "addressVerified": false
     },
     {
@@ -238,7 +238,7 @@
         "花屋"
       ],
       "jaSummary": "「기사식당」はもともと運転手向けの食堂。韓国の家庭的な定食を探す目印になります。",
-      "mapSearchUrl": "https://map.naver.com/p/search/%ED%99%8D%EB%8C%80%20%EA%B0%90%EB%82%98%EB%AC%B4%EC%A7%91%EA%B8%B0%EC%82%AC%EC%8B%9D%EB%8B%B9",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%EA%B0%90%EB%82%98%EB%AC%B4%EC%A7%91%EA%B8%B0%EC%82%AC%EC%8B%9D%EB%8B%B9%20%ED%99%8D%EB%8C%80%20%EC%84%9C%EC%9A%B8",
       "addressVerified": false
     },
     {
@@ -258,7 +258,7 @@
         "音楽教室"
       ],
       "jaSummary": "「닭갈비」は鶏肉を野菜と炒めて食べる料理。看板の中の料理名に注目しましょう。",
-      "mapSearchUrl": "https://map.naver.com/p/search/%ED%99%8D%EB%8C%80%20%EC%8B%A0%EB%AF%B8%EA%B2%BD%ED%99%8D%EB%8C%80%EB%8B%AD%EA%B0%88%EB%B9%84",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%EC%8B%A0%EB%AF%B8%EA%B2%BD%ED%99%8D%EB%8C%80%EB%8B%AD%EA%B0%88%EB%B9%84%20%ED%99%8D%EB%8C%80%20%EC%84%9C%EC%9A%B8",
       "addressVerified": false
     },
     {
@@ -278,7 +278,7 @@
         "バスターミナル"
       ],
       "jaSummary": "仁寺洞の茶屋「지대방」。伝統茶を探すときは「차」「찻집」の文字も手がかりになります。",
-      "mapSearchUrl": "https://map.naver.com/p/search/%EC%9D%B8%EC%82%AC%EB%8F%99%20%EC%A7%80%EB%8C%80%EB%B0%A9",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%EC%A7%80%EB%8C%80%EB%B0%A9%20%EC%9D%B8%EC%82%AC%EB%8F%99%20%EC%84%9C%EC%9A%B8",
       "addressVerified": false
     },
     {
@@ -298,7 +298,7 @@
         "コーヒー焙煎店"
       ],
       "jaSummary": "「마늘」はニンニク、「보쌈」は豚肉を野菜で包んで食べる韓国料理です。",
-      "mapSearchUrl": "https://map.naver.com/p/search/%EC%9D%B8%EC%82%AC%EB%8F%99%20%EC%9D%B8%EC%82%AC%EB%8F%99%EB%A7%88%EB%8A%98%EB%B3%B4%EC%8C%88",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%EC%9D%B8%EC%82%AC%EB%8F%99%EB%A7%88%EB%8A%98%EB%B3%B4%EC%8C%88%20%EC%9D%B8%EC%82%AC%EB%8F%99%20%EC%84%9C%EC%9A%B8",
       "addressVerified": false
     },
     {
@@ -318,7 +318,7 @@
         "語学学校"
       ],
       "jaSummary": "「꽃밥에피다」は詩的な店名。花屋の案内ではなく、食事をするお店の看板です。",
-      "mapSearchUrl": "https://map.naver.com/p/search/%EC%9D%B8%EC%82%AC%EB%8F%99%20%EA%BD%83%EB%B0%A5%EC%97%90%ED%94%BC%EB%8B%A4",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%EA%BD%83%EB%B0%A5%EC%97%90%ED%94%BC%EB%8B%A4%20%EC%9D%B8%EC%82%AC%EB%8F%99%20%EC%84%9C%EC%9A%B8",
       "addressVerified": false
     },
     {
@@ -338,7 +338,7 @@
         "地下鉄の入口"
       ],
       "jaSummary": "「오설록」はお茶のブランド。看板を見かけたら、お茶や関連商品のお店です。",
-      "mapSearchUrl": "https://map.naver.com/p/search/%EC%9D%B8%EC%82%AC%EB%8F%99%20%EC%98%A4%EC%84%A4%EB%A1%9D",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%EC%98%A4%EC%84%A4%EB%A1%9D%20%EC%9D%B8%EC%82%AC%EB%8F%99%20%EC%84%9C%EC%9A%B8",
       "addressVerified": false
     },
     {
@@ -358,7 +358,7 @@
         "銀行"
       ],
       "jaSummary": "「전통찻집」は伝統茶屋という意味。仁寺洞を歩くときに覚えておきたい言葉です。",
-      "mapSearchUrl": "https://map.naver.com/p/search/%EC%9D%B8%EC%82%AC%EB%8F%99%20%EC%A0%84%ED%86%B5%EC%B0%BB%EC%A7%91%EC%9D%B8%EC%82%AC%EB%8F%99",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%EC%A0%84%ED%86%B5%EC%B0%BB%EC%A7%91%EC%9D%B8%EC%82%AC%EB%8F%99%20%EC%9D%B8%EC%82%AC%EB%8F%99%20%EC%84%9C%EC%9A%B8",
       "addressVerified": false
     },
     {
@@ -378,7 +378,7 @@
         "薬局"
       ],
       "jaSummary": "「인사동그집」は店名。「그집」には「あのお店」のような親しみやすい響きがあります。",
-      "mapSearchUrl": "https://map.naver.com/p/search/%EC%9D%B8%EC%82%AC%EB%8F%99%20%EC%9D%B8%EC%82%AC%EB%8F%99%EA%B7%B8%EC%A7%91",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%EC%9D%B8%EC%82%AC%EB%8F%99%EA%B7%B8%EC%A7%91%20%EC%9D%B8%EC%82%AC%EB%8F%99%20%EC%84%9C%EC%9A%B8",
       "addressVerified": false
     },
     {
@@ -398,7 +398,7 @@
         "洋服店"
       ],
       "jaSummary": "「찻집」が茶屋を表します。前に付く言葉は、この店を区別する名前です。",
-      "mapSearchUrl": "https://map.naver.com/p/search/%EC%9D%B8%EC%82%AC%EB%8F%99%20%EC%8B%A0%EC%98%9B%EC%B0%BB%EC%A7%91",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%EC%8B%A0%EC%98%9B%EC%B0%BB%EC%A7%91%20%EC%9D%B8%EC%82%AC%EB%8F%99%20%EC%84%9C%EC%9A%B8",
       "addressVerified": false
     },
     {
@@ -418,7 +418,7 @@
         "薬局"
       ],
       "jaSummary": "「창고」は倉庫。工場や倉庫の建物が残る聖水らしい店名です。",
-      "mapSearchUrl": "https://map.naver.com/p/search/%EC%84%B1%EC%88%98%20%EB%8C%80%EB%A6%BC%EC%B0%BD%EA%B3%A0",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%EB%8C%80%EB%A6%BC%EC%B0%BD%EA%B3%A0%20%EC%84%B1%EC%88%98%20%EC%84%9C%EC%9A%B8",
       "addressVerified": false
     },
     {
@@ -438,7 +438,7 @@
         "自転車店"
       ],
       "jaSummary": "「소금빵」は塩パン。看板だけでも、この店の看板商品が分かります。",
-      "mapSearchUrl": "https://map.naver.com/p/search/%EC%84%B1%EC%88%98%20%EC%9E%90%EC%97%B0%EB%8F%84%EC%86%8C%EA%B8%88%EB%B9%B5",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%EC%9E%90%EC%97%B0%EB%8F%84%EC%86%8C%EA%B8%88%EB%B9%B5%20%EC%84%B1%EC%88%98%20%EC%84%9C%EC%9A%B8",
       "addressVerified": false
     },
     {
@@ -458,7 +458,7 @@
         "書店"
       ],
       "jaSummary": "「감자탕」は豚の背骨肉を煮込む韓国の鍋料理。店の名物を示す言葉です。",
-      "mapSearchUrl": "https://map.naver.com/p/search/%EC%84%B1%EC%88%98%20%EC%86%8C%EB%AC%B8%EB%82%9C%EC%84%B1%EC%88%98%EA%B0%90%EC%9E%90%ED%83%95",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%EC%86%8C%EB%AC%B8%EB%82%9C%EC%84%B1%EC%88%98%EA%B0%90%EC%9E%90%ED%83%95%20%EC%84%B1%EC%88%98%20%EC%84%9C%EC%9A%B8",
       "addressVerified": false
     },
     {
@@ -478,7 +478,7 @@
         "茶屋"
       ],
       "jaSummary": "「족발」は豚足を煮て切り分ける料理。韓国ではおかずと一緒に取り分けて食べます。",
-      "mapSearchUrl": "https://map.naver.com/p/search/%EC%84%B1%EC%88%98%20%EC%84%B1%EC%88%98%EC%A1%B1%EB%B0%9C",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%EC%84%B1%EC%88%98%EC%A1%B1%EB%B0%9C%20%EC%84%B1%EC%88%98%20%EC%84%9C%EC%9A%B8",
       "addressVerified": false
     },
     {
@@ -498,7 +498,7 @@
         "靴の工房"
       ],
       "jaSummary": "丸い「뚝도지기」の看板と貝のマークが目印。店頭には焼酎の案内も見えます。",
-      "mapSearchUrl": "https://map.naver.com/p/search/%EC%84%B1%EC%88%98%20%EB%9A%9D%EB%8F%84%EC%A7%80%EA%B8%B0",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%EB%9A%9D%EB%8F%84%EC%A7%80%EA%B8%B0%20%EC%84%B1%EC%88%98%20%EC%84%9C%EC%9A%B8",
       "addressVerified": false
     }
   ]

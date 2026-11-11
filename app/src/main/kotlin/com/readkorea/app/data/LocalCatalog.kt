@@ -58,7 +58,7 @@ class LocalCatalog(context: Context) {
         require(signs.all { it.korean.isNotBlank() && it.roman.isNotBlank() && it.enAnswer.isNotBlank() &&
             it.jaAnswer.isNotBlank() && it.enSummary.isNotBlank() && it.jaSummary.isNotBlank() &&
             it.enWrong.size == 2 && it.jaWrong.size == 2 &&
-            it.mapSearchUrl.startsWith("https://map.naver.com/p/search/") })
+            it.mapSearchUrl.startsWith("https://www.google.com/maps/search/?api=1&query=") })
         byId = signs.associateBy { it.id }
     }
 

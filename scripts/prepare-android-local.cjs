@@ -33,7 +33,7 @@ const output=signs.map(sign=>{
  assert.equal(english.wrong.length,2);
  assert.equal(japanese[1].length,2);
  assert.equal(sign.address,null);
- assert.ok(sign.map_search_url.startsWith('https://map.naver.com/p/search/'));
+ assert.ok(sign.map_search_url.startsWith('https://www.google.com/maps/search/?api=1&query='));
  const photo=path.resolve(source,sign.image_path);
  assert.ok(photo.startsWith(source+path.sep));
  bundle(`local/${id}.png`,photo);

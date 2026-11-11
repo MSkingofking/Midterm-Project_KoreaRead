@@ -1,5 +1,6 @@
 package com.readkorea.app
 
+import android.graphics.BitmapFactory
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.readkorea.app.data.Catalog
@@ -10,6 +11,15 @@ import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class CatalogTest {
+    @Test fun homeLogoHasTransparentBackground() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val logo = context.assets.open("home-logo.png").use { BitmapFactory.decodeStream(it) }
+        assertNotNull(logo)
+        assertEquals(0, (logo.getPixel(0, 0) ushr 24) and 0xff)
+        assertTrue(((logo.getPixel(logo.width / 2, logo.height / 2) ushr 24) and 0xff) > 200)
+        logo.recycle()
+    }
+
     @Test fun allOfflineSignsHaveBothLanguagesAndBothVoices() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val catalog = Catalog(context)
@@ -44,6 +54,8 @@ class CatalogTest {
             assertEquals(3, sign.options(true).size)
             assertTrue(sign.options(false).contains(sign.enAnswer))
             assertTrue(sign.options(true).contains(sign.jaAnswer))
+            assertTrue(sign.mapSearchUrl.startsWith("https://www.google.com/maps/search/?api=1&query="))
+            assertFalse(sign.mapSearchUrl.contains("naver", ignoreCase = true))
             listOf("local/${sign.id}.png", "audio/local/male/${sign.id}.mp3",
                 "audio/local/female/${sign.id}.mp3").forEach { file ->
                 context.assets.open(file).use { assertTrue(it.read() != -1) }

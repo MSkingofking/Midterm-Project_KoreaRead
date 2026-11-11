@@ -195,8 +195,8 @@ import com.readkorea.core.usecase.LocalQuizSession
                 Text(sign.summary(ja), color = Color(0xFF52637C), fontSize = 13.sp, lineHeight = 20.sp)
             }
             LocalInfoSection(tx(ja, "VISITOR REVIEWS", "口コミ")) {
-                Text(tx(ja, "See current visitor reviews on Naver Map. Review scores and comments can change.",
-                    "最新の口コミはNAVERマップで確認できます。評価や内容は変わることがあります。"),
+                Text(tx(ja, "See current visitor reviews on Google Maps. Review scores and comments can change.",
+                    "最新の口コミはGoogle マップで確認できます。評価や内容は変わることがあります。"),
                     color = Color(0xFF52637C), fontSize = 13.sp)
                 TextButton(onClick = { runCatching { uriHandler.openUri(sign.mapSearchUrl) } },
                     Modifier.testTag("local_reviews_link")) {
@@ -208,7 +208,7 @@ import com.readkorea.core.usecase.LocalQuizSession
                     "${region.japanese}でお店を探せます。この写真の店舗所在地はまだ確認できていません。"),
                     color = Color(0xFF52637C), fontSize = 13.sp)
                 TextButton(onClick = { runCatching { uriHandler.openUri(sign.mapSearchUrl) } }) {
-                    Text(tx(ja, "Search on Naver Map ↗", "NAVERマップで探す ↗"), color = Blue, fontSize = 12.sp)
+                    Text(tx(ja, "Search on Google Maps ↗", "Google マップで探す ↗"), color = Blue, fontSize = 12.sp)
                 }
             }
           }
