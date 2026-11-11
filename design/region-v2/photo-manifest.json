@@ -190,5 +190,40 @@
     "creator": "Mario Sánchez Prada",
     "lat": 37.572333,
     "lon": 126.986833
+  },
+  {
+    "id": "myeongdong-05", "region": "myeongdong", "title": "User-supplied photo: 명동교자",
+    "photo": "photos/myeongdong-05.png", "sourceType": "user", "source": null,
+    "license": null, "creator": null, "lat": null, "lon": null
+  },
+  {
+    "id": "myeongdong-06", "region": "myeongdong", "title": "User-supplied photo: 하동관",
+    "photo": "photos/myeongdong-06.png", "sourceType": "user", "source": null,
+    "license": null, "creator": null, "lat": null, "lon": null
+  },
+  {
+    "id": "myeongdong-07", "region": "myeongdong", "title": "User-supplied photo: 충무김밥",
+    "photo": "photos/myeongdong-07.png", "sourceType": "user", "source": null,
+    "license": null, "creator": null, "lat": null, "lon": null
+  },
+  {
+    "id": "myeongdong-08", "region": "myeongdong", "title": "User-supplied photo: 명동돈가스",
+    "photo": "photos/myeongdong-08.png", "sourceType": "user", "source": null,
+    "license": null, "creator": null, "lat": null, "lon": null
+  },
+  {
+    "id": "myeongdong-09", "region": "myeongdong", "title": "User-supplied photo: 미성옥 설렁탕",
+    "photo": "photos/myeongdong-09.png", "sourceType": "user", "source": null,
+    "license": null, "creator": null, "lat": null, "lon": null
+  },
+  {
+    "id": "myeongdong-10", "region": "myeongdong", "title": "User-supplied photo: 함흥면옥 본점",
+    "photo": "photos/myeongdong-10.png", "sourceType": "user", "source": null,
+    "license": null, "creator": null, "lat": null, "lon": null
+  },
+  {
+    "id": "myeongdong-11", "region": "myeongdong", "title": "User-supplied photo: 영양센터 본점",
+    "photo": "photos/myeongdong-11.png", "sourceType": "user", "source": null,
+    "license": null, "creator": null, "lat": null, "lon": null
   }
 ]

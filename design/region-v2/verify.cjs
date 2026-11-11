@@ -14,10 +14,13 @@ async function main(){
   await page.goto(url);await page.locator('#launch-splash').waitFor({state:'detached',timeout:6000});
   assert.equal(await page.evaluate(()=>ReadKoreaRegionPreview.getScreen()),'home');
   assert.equal(await page.evaluate(()=>ReadKoreaRegionPreview.getStages().length),8);
-  assert.equal(await page.evaluate(()=>ReadKoreaRegionPreview.getCards().length),16);
-  assert.equal(await page.evaluate(()=>new Set(Object.values(PHOTO_DATA)).size),16);
-  assert.ok(await page.evaluate(()=>PHOTO_META.every(p=>p.source.startsWith('https://commons.wikimedia.org/')&&p.license)));
+  assert.equal(await page.evaluate(()=>ReadKoreaRegionPreview.getCards().length),23);
+  assert.equal(await page.evaluate(()=>new Set(Object.values(PHOTO_DATA)).size),23);
+  assert.equal(await page.evaluate(()=>PHOTO_META.filter(p=>p.source?.startsWith('https://commons.wikimedia.org/')&&p.license).length),16);
+  assert.equal(await page.evaluate(()=>PHOTO_META.filter(p=>p.sourceType==='user'&&!p.source).length),7);
   assert.equal(await page.locator('.stage-card').count(),8);
+  assert.match(await page.locator('.hero').innerText(),/11 real sign photos/);
+  assert.doesNotMatch(await page.locator('.hero').innerText(),/20 planned/);
   assert.equal(await page.locator('.bottom-nav button').count(),3);
   assert.ok(await page.locator('.bottom-nav').isVisible());
   const homeScroll=await page.locator('.scroll').evaluate(el=>({client:el.clientHeight,total:el.scrollHeight}));
@@ -41,7 +44,7 @@ async function main(){
   await page.mouse.down();await page.mouse.move(photo.x+photo.width*.25,photo.y+photo.height*.5,{steps:6});await page.mouse.up();
   assert.equal((await state()).session.index,0);
   await page.locator('.choice').filter({hasText:'Savory mung-bean pancake'}).click();
-  assert.equal(await page.locator('.info-sheet').count(),1);
+  assert.equal(await page.locator('.info-sheet').count(),1,errors.join('\n'));
   assert.equal(await page.locator('#toast.show').count(),0);
   assert.match(await page.locator('.info-sheet').innerText(),/빈대떡/);
   assert.match(await page.locator('.info-sheet').innerText(),/Review rating/);
@@ -50,19 +53,26 @@ async function main(){
   await page.locator('.info-sheet [data-action="save"]').click();
   assert.equal((await state()).saved.length,1);
   await page.locator('.info-sheet [data-action="next"]').click();
-  for(let i=1;i<4;i++){
+  for(let i=1;i<11;i++){
    assert.equal(await page.locator('.choice').count(),3);
+   if(i===4){
+    assert.ok(await page.locator('.photo-panel img').evaluate(img=>img.complete&&img.naturalWidth>0));
+    assert.match(await page.locator('.photo-panel').innerText(),/명동/);
+    await page.screenshot({path:path.join(__dirname,'qa-user-photo-quiz.png')});
+   }
    await page.locator('.choice').first().click();
+   if(i===4){assert.match(await page.locator('.info-source').innerText(),/Photo supplied for this preview/);await page.screenshot({path:path.join(__dirname,'qa-user-photo-info.png')});}
    await page.locator('.info-sheet [data-action="next"]').click();
   }
   assert.equal(await page.evaluate(()=>ReadKoreaRegionPreview.getScreen()),'summary');
-  assert.equal((await state()).visited.length,4);
+  assert.equal((await state()).visited.length,11);
   await page.screenshot({path:path.join(__dirname,'qa-summary.png')});
   await page.locator('[data-action="nav"][data-page="map"]').click();
   assert.equal(await page.evaluate(()=>ReadKoreaRegionPreview.getScreen()),'map');
   await page.locator('.leaflet-marker-icon').first().waitFor({timeout:7000});
-  assert.ok(await page.locator('.leaflet-marker-icon').count()>=3);
-  assert.equal(await page.locator('.map-list-item').count(),4);
+  assert.ok(await page.locator('.leaflet-marker-icon').count()>=10);
+  assert.equal(await page.locator('.map-list-item').count(),11);
+  await page.waitForTimeout(1200);
   await page.screenshot({path:path.join(__dirname,'qa-map.png')});
   await page.locator('[data-action="mapFilter"][data-value="saved"]').click();
   assert.equal(await page.locator('.map-list-item').count(),1);
@@ -85,7 +95,7 @@ async function main(){
   await page.locator('.quiz-top [data-action="nav"]').click();
   await page.locator('[data-action="nav"][data-page="map"]').click();
   await page.locator('[data-action="mapFilter"][data-value="all"]').click();
-  assert.equal(await page.locator('.map-list-item').count(),8);
+  assert.equal(await page.locator('.map-list-item').count(),15);
   await page.locator('[data-action="nav"][data-page="home"]').click();
   assert.equal(await page.locator('[data-action="stage"][data-id="haeundae"]').getAttribute('aria-disabled'),'true');
   assert.equal(await page.evaluate(()=>ReadKoreaRegionPreview.getScreen()),'home');
@@ -98,7 +108,7 @@ async function main(){
   assert.ok(lastChoice<=frame.bottom-8,'quiz answers must stay inside narrow mobile frame');
   await page.screenshot({path:path.join(__dirname,'qa-narrow.png')});
   assert.equal(errors.length,0,errors.join('\n'));
-  console.log('PASS 8 stages / 16 real-photo cards; quiz → information → summary; map filters; Japanese UI; demo unlock; future stage; narrow frame');
+  console.log('PASS 8 stages / 23 real-photo cards; user photos, quiz → information → summary; map filters; Japanese UI; demo unlock; future stage; narrow frame');
  }finally{await browser.close()}
 }
 main().catch(e=>{console.error(e);process.exitCode=1});

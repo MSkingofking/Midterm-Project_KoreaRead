@@ -7,11 +7,14 @@ const photoData={};
 for(const item of meta){
  const file=path.join(root,item.photo);
  if(!fs.existsSync(file))throw Error(`Missing photo ${item.id}`);
- photoData[item.id]='data:image/jpeg;base64,'+fs.readFileSync(file).toString('base64');
+ const type={'.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png'}[path.extname(file).toLowerCase()];
+ if(!type)throw Error(`Unsupported photo format ${item.photo}`);
+ photoData[item.id]=`data:${type};base64,`+fs.readFileSync(file).toString('base64');
 }
+if(meta.length!==content.cards.length||new Set(meta.map(item=>item.id)).size!==meta.length)throw Error('Every card needs one unique photo');
 for(const stage of content.chapters.filter(c=>c.status==='now').flatMap(c=>c.stages)){
  const cards=content.cards.filter(c=>c.stage===stage.id);
- if(cards.length<1||cards.length>20)throw Error(`${stage.id}: expected 1–20 verified photos`);
+ if(cards.length<1)throw Error(`${stage.id}: expected at least one photo`);
  for(const card of cards){
   if(!photoData[card.id]||!card.word||!card.roman||!card.meaning?.en||!card.meaning?.ja||card.wrong?.en?.length!==2||card.wrong?.ja?.length!==2)throw Error(`Invalid card ${card.id}`);
  }
