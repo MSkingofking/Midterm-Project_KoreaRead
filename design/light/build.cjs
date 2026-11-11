@@ -27,6 +27,18 @@ const signs=JSON.parse(fs.readFileSync(path.join(__dirname,'signs.json'),'utf8')
  const femaleFile=path.join(__dirname,'audio','typecast','female',sign.id+'.mp3');
  return {...sign,audio:{male:fs.existsSync(maleFile)?dataFile(maleFile,'audio/mpeg'):null,female:fs.existsSync(femaleFile)?dataFile(femaleFile,'audio/mpeg'):null}};
 });
+const localRoot=path.resolve(__dirname,'../local-quiz/source/korean_signs_codex');
+const localSource=JSON.parse(fs.readFileSync(path.join(localRoot,'signs.json'),'utf8'));
+const localCopy=JSON.parse(fs.readFileSync(path.join(__dirname,'local-content.json'),'utf8'));
+const localSigns=localSource.map(item=>{
+ const copy=localCopy[item.id];
+ const file=path.resolve(localRoot,item.image_path);
+ if(!file.startsWith(localRoot+path.sep)||!fs.existsSync(file))throw Error(`Missing Local photo: ${item.id}`);
+ if(!copy?.roman||!copy.answer||copy.wrong?.length!==2||!copy.summary)throw Error(`Missing Local quiz copy: ${item.id}`);
+ if(!item.map_search_url?.startsWith('https://map.naver.com/p/search/'))throw Error(`Invalid Local review link: ${item.id}`);
+ return {...item,...copy,image:'local-quiz/source/korean_signs_codex/'+item.image_path.replace(/\\/g,'/')};
+});
+if(localSigns.length!==25||new Set(localSigns.map(item=>item.id)).size!==25||Object.keys(localCopy).length!==25)throw Error('Expected 25 distinct Local quiz cards');
 const deckPhotos=Object.fromEntries(decks.map(deck=>{
  const file=path.join(__dirname,'generated',deck.photo);
  const optimized=file.replace(/\.png$/i,'.jpg');
@@ -95,6 +107,6 @@ fonts+=`.material-symbols-outlined{font-family:'Material Symbols Outlined'!impor
 const styles=fs.readFileSync(path.join(__dirname,'tailwind.css'),'utf8')+fonts+fs.readFileSync(path.join(__dirname,'frame.css'),'utf8');
 const escapeScript=data=>JSON.stringify(data).replace(/</g,'\\u003c').replace(/\u2028|\u2029/g,'');
 const app=fs.readFileSync(path.join(__dirname,'app.js'),'utf8');
-const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f8fafc"><title>SignSwipe Korea · Light Mobile Demo</title><style>${styles}</style></head><body><div class="stage"><div class="frame-wrap"><div class="frame"><main id="app" aria-label="SignSwipe Korea"></main><div id="launch-splash" class="launch-splash" role="status" aria-label="Read Korea is opening"><img src="${launchMark}" alt="Read Korea"></div><div id="toast" class="toast" role="status" aria-live="polite"></div></div></div></div><script>const SCREENS=${escapeScript(screens)};const DECKS=${escapeScript(decks)};const DECK_PHOTOS=${escapeScript(deckPhotos)};const SIGN_PHOTOS=${escapeScript(signPhotos)};const SIGNS=${escapeScript(signs)};const SEOUL_LOCAL_PHOTO=${escapeScript(seoulLocalPhoto)};${app}</script></body></html>`;
+const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f8fafc"><title>SignSwipe Korea · Light Mobile Demo</title><style>${styles}</style></head><body><div class="stage"><div class="frame-wrap"><div class="frame"><main id="app" aria-label="SignSwipe Korea"></main><div id="launch-splash" class="launch-splash" role="status" aria-label="Read Korea is opening"><img src="${launchMark}" alt="Read Korea"></div><div id="toast" class="toast" role="status" aria-live="polite"></div></div></div></div><script>const SCREENS=${escapeScript(screens)};const DECKS=${escapeScript(decks)};const DECK_PHOTOS=${escapeScript(deckPhotos)};const SIGN_PHOTOS=${escapeScript(signPhotos)};const SIGNS=${escapeScript(signs)};const SEOUL_LOCAL_PHOTO=${escapeScript(seoulLocalPhoto)};const LOCAL_SIGNS=${escapeScript(localSigns)};${app}</script></body></html>`;
 const output=path.join(__dirname,'../korean-signs.html');fs.writeFileSync(output,html);
 console.log(`Built ${output}, ${signs.length} signs, ${Object.keys(screens).length} screens, ${(Buffer.byteLength(html)/1048576).toFixed(2)} MB`);

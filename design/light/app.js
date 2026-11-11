@@ -8,8 +8,8 @@ const sign=id=>SIGNS.find(item=>item.id===id);
 const clone=value=>JSON.parse(JSON.stringify(value));
 const day=(value=new Date())=>`${value.getFullYear()}-${String(value.getMonth()+1).padStart(2,'0')}-${String(value.getDate()).padStart(2,'0')}`;
 function plus(dayString,amount){const [y,m,d]=dayString.split('-').map(Number),v=new Date(y,m-1,d,12);v.setDate(v.getDate()+amount);return day(v);}
-function fresh(){return {version:2,introSeen:true,screen:'home',progress:{},session:null,undo:null,lastDeck:'transport',credits:20,unlocked:[],settings:{autoAudio:true,roman:true,haptics:true,keepProgress:true,voiceGender:'male'}};}
-let state,filter='all',query='',answerMode='study',detailId=null,toastTimer=null,audio=null,uiAudioContext=null,drag=null,busy=false,cardTransitioning=false;
+function fresh(){return {version:2,introSeen:true,screen:'home',progress:{},session:null,localSession:null,undo:null,lastDeck:'transport',credits:20,unlocked:[],settings:{autoAudio:true,roman:true,haptics:true,keepProgress:true,voiceGender:'male'}};}
+let state,filter='all',query='',answerMode='study',detailId=null,toastTimer=null,audio=null,uiAudioContext=null,drag=null,busy=false,cardTransitioning=false,localZoomOpen=false;
 try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');state=saved&&[1,2].includes(saved.version)?{...fresh(),...saved,version:2,settings:{...fresh().settings,...saved.settings}}:fresh();}
 catch{state=fresh();}
 state.screen='home';state.introSeen=true;
@@ -17,6 +17,14 @@ if(!['male','female'].includes(state.settings.voiceGender))state.settings.voiceG
 if(!DECKS.some(deck=>deck.id===state.lastDeck))state.lastDeck='transport';
 state.unlocked=Array.isArray(state.unlocked)?state.unlocked.filter(id=>DECKS.some(deck=>deck.id===id&&deck.price>0)):[];
 const deckById=id=>DECKS.find(deck=>deck.id===id);
+const localRegions=[
+ {id:'myeongdong',ko:'명동',title:'Myeongdong',description:'Shopping & food'},
+ {id:'hongdae',ko:'홍대',title:'Hongdae',description:'Youth & culture'},
+ {id:'insadong',ko:'인사동',title:'Insadong',description:'Arts & tradition'},
+ {id:'seongsu',ko:'성수',title:'Seongsu',description:'Cafés & makers'}
+];
+const localRegion=id=>localRegions.find(region=>region.id===id);
+const localCards=id=>LOCAL_SIGNS.filter(item=>item.region===localRegion(id)?.ko);
 const isUnlocked=id=>!deckById(id)?.price||state.unlocked.includes(id);
 const availableSigns=()=>SIGNS.filter(item=>isUnlocked(item.deck));
 const photoFor=item=>SIGN_PHOTOS[item.id]||DECK_PHOTOS[item.deck];
@@ -95,7 +103,7 @@ function openAnswer(mode='study',id=null){
  setScreen('answer');if(state.settings.autoAudio&&audioSource(current()))playAudio(current());
 }
 function nextAnswer(){if(answerMode==='detail')setScreen('signs');else classify('practice');}
-function back(){if($('.demo-dialog')){$('.demo-dialog').remove();return;}if(state.screen==='answer'){setScreen(answerMode==='detail'?'signs':'swipe');return;}if(state.screen==='tutorial'){setScreen('intro');return;}if(state.screen==='swipe'||state.screen==='summary'){setScreen('home');return;}setScreen('home');}
+function back(){if($('.demo-dialog')){$('.demo-dialog').remove();return;}if(localZoomOpen){closeLocalZoom();return;}if(state.screen==='localInfo'){setScreen('localQuiz');return;}if(state.screen==='localQuiz'||state.screen==='localSummary'){returnLocalHome();return;}if(state.screen==='answer'){setScreen(answerMode==='detail'?'signs':'swipe');return;}if(state.screen==='tutorial'){setScreen('intro');return;}if(state.screen==='swipe'||state.screen==='summary'){setScreen('home');return;}setScreen('home');}
 function dialog(title,description,primary,action){
  const overlay=document.createElement('div');overlay.className='demo-dialog';overlay.setAttribute('role','presentation');overlay.innerHTML=`<div class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="modal-heading"><h2 id="modal-heading">${esc(title)}</h2><p>${esc(description)}</p><div class="dialog-actions"><button class="secondary" data-modal="cancel">Cancel</button><button class="primary" data-modal="confirm">${esc(primary)}</button></div></div>`;
  $('.frame').append(overlay);
@@ -108,9 +116,50 @@ function purchaseDialog(id){
 }
 function walletDialog(){dialog('Demo credits',`Balance: ${state.credits} credits. Paid themes cost 10 credits each. This prototype uses demo credits and never charges you.`,'Add 50 demo credits',()=>{state.credits+=50;persist();render();toast('50 demo credits added.');});}
 function reset(){dialog('Reset progress?','This removes your learning choices and review schedule. Unlocked themes and credits remain available.','Reset',()=>{state.progress={};state.session=null;state.undo=null;state.screen='home';persist();render();toast('Learning progress reset.');});}
+function startLocal(regionId){
+ const cards=localCards(regionId);if(!cards.length)return;
+ const session=state.localSession;
+ if(!session||session.region!==regionId||session.completed||session.index>=session.ids.length||session.ids.length!==cards.length||session.ids.some((id,index)=>id!==cards[index].id)){
+  state.localSession={region:regionId,ids:cards.map(card=>card.id),index:0,answers:{},completed:false};
+ }
+ setScreen('localQuiz');
+}
+function localCurrent(){const s=state.localSession;return s?LOCAL_SIGNS.find(card=>card.id===s.ids[s.index]):null;}
+function localOptions(card){const entries=[card.answer,...card.wrong];const offset=(Number(card.id.slice(-3))-1)%3;return entries.map((_,index)=>entries[(index+offset)%3]);}
+function chooseLocal(index){
+ const card=localCurrent(),s=state.localSession;if(!card||!s)return;
+ const options=localOptions(card);
+ if(!Number.isInteger(index)||index<0||index>=options.length)return;
+ if(!s.answers[card.id])s.answers[card.id]={choice:options[index],correct:options[index]===card.answer};
+ setScreen('localInfo');
+}
+function nextLocal(){const s=state.localSession;if(!s)return;if(s.index>=s.ids.length-1){s.completed=true;playResultSound();setScreen('localSummary');return;}s.index++;setScreen('localQuiz');}
+function previousLocal(){const s=state.localSession;if(s?.index>0){s.index--;setScreen('localQuiz');}}
+function returnLocalHome(){setScreen('home');const home=$('[data-screen="home"] > div');const local=$('.local-preview');if(home&&local)home.scrollTop=local.offsetTop-24;}
+function closeLocalZoom(){localZoomOpen=false;$('.local-zoom')?.remove();}
+function openLocalZoom(card){if(localZoomOpen)return;localZoomOpen=true;const zoom=document.createElement('div');zoom.className='local-zoom';zoom.innerHTML=`<button type="button" aria-label="Close photo">×</button><img src="${esc(card.image)}" alt="${esc(card.store_name)} sign photo">`;zoom.querySelector('button').onclick=closeLocalZoom;zoom.onclick=e=>{if(e.target===zoom)closeLocalZoom();};$('.frame').append(zoom);}
+function localQuizHTML(){
+ const card=localCurrent(),s=state.localSession;if(!card||!s)return '<section class="local-page"><p>Local quiz unavailable.</p></section>';
+ const region=localRegion(s.region),answer=s.answers[card.id],options=localOptions(card),progress=(s.index+1)/s.ids.length*100;
+ return `<section class="local-page local-quiz-page"><header class="local-header"><button class="local-close" type="button" data-local-action="home" aria-label="Close local quiz">×</button><div class="local-header-title"><span>SEOUL · ${esc(region.title.toUpperCase())}</span><strong>${esc(region.description)}</strong></div><b>${s.index+1} / ${s.ids.length}</b></header><div class="local-progress"><span style="width:${progress}%"></span></div><div class="local-quiz-scroll"><div class="local-photo-card"><img class="local-photo-blur" src="${esc(card.image)}" alt=""><img class="local-photo-main" src="${esc(card.image)}" alt="${esc(card.store_name)} Korean shop sign"><button class="local-expand" type="button" data-local-action="zoom" aria-label="Expand sign photo">↗</button>${s.index>0?'<button class="local-photo-arrow prev" type="button" data-local-action="previous" aria-label="Previous sign">‹</button>':''}<button class="local-photo-arrow next" type="button" data-local-action="next" aria-label="${answer?'Next sign':'Choose an answer first'}" ${answer?'':'disabled'}>›</button><span class="local-photo-label">REAL PHOTO · ${esc(region.ko)}</span></div><div class="local-question"><h1>What does this Korean sign mean?</h1><p>Read the sign in the photo, then choose one meaning.</p></div><div class="local-choices">${options.map((option,index)=>`<button type="button" data-local-choice="${index}"><span>${'ABC'[index]}</span><strong>${esc(option)}</strong></button>`).join('')}</div>${answer?'<button class="local-see-info" type="button" data-local-action="info">View this shop’s info again →</button>':''}</div></section>`;
+}
+function localInfoHTML(){
+ const card=localCurrent(),s=state.localSession;if(!card||!s)return '<section class="local-page"><p>Local information unavailable.</p></section>';
+ const result=s.answers[card.id];if(!result)return localQuizHTML();
+ const region=localRegion(s.region),link=esc(card.map_search_url),correct=result.correct;
+ return `<section class="local-page local-info-page"><div class="local-info-backdrop"><img src="${esc(card.image)}" alt=""></div><header class="local-info-header"><button type="button" data-local-action="back" aria-label="Back to question">‹</button><span>${esc(region.title)} · ${s.index+1}/${s.ids.length}</span></header><div class="local-info-sheet"><span class="local-info-handle" aria-hidden="true"></span><div class="local-feedback ${correct?'right':'wrong'}">${correct?'✓ You got it':'Not quite — here’s the sign'}</div><div class="local-info-name"><div><small>THE SIGN READS</small><h1 lang="ko">${esc(card.store_name)}</h1><p>Pronunciation <strong>${esc(card.roman)}</strong></p></div><button type="button" data-local-action="zoom" aria-label="Expand sign photo">↗</button></div><div class="local-info-section"><small>MEANING</small><h2>${esc(card.answer)}</h2></div><div class="local-info-section"><small>ABOUT THIS SHOP</small><p>${esc(card.summary)}</p></div><div class="local-info-section local-review-section"><small>VISITOR REVIEWS</small><p>See current visitor reviews on Naver Map. Review scores and comments can change.</p><a href="${link}" target="_blank" rel="noopener noreferrer">Find visitor reviews ↗</a></div><div class="local-info-section local-location-section"><small>LOCATION</small><p>Find this shop in ${esc(region.title)}. The exact branch address has not been verified for this photo.</p><a href="${link}" target="_blank" rel="noopener noreferrer">Search on Naver Map ↗</a></div><button class="local-info-next" type="button" data-local-action="next">${s.index===s.ids.length-1?'See results':'Next sign'} <span>→</span></button></div></section>`;
+}
+function localSummaryHTML(){const s=state.localSession,region=localRegion(s?.region),total=s?.ids.length||0,correct=Object.values(s?.answers||{}).filter(a=>a.correct).length;return `<section class="local-page local-summary-page"><div class="local-summary-mark">✓</div><span>SEOUL · ${esc(region?.title||'LOCAL')}</span><h1>You read ${total} real signs.</h1><p>Explore these places in the neighborhood, or try the signs again.</p><div class="local-summary-score"><strong>${correct} / ${total}</strong><span>meanings recognized</span></div><button type="button" data-local-action="replay">Try again</button><button type="button" data-local-action="home">Back to Local</button></section>`;}
+function hydrateLocal(root){
+ $$('[data-local-action]',root).forEach(button=>button.onclick=()=>{const action=button.dataset.localAction;if(action==='home')returnLocalHome();else if(action==='previous')previousLocal();else if(action==='next'&&!button.disabled)nextLocal();else if(action==='back')setScreen('localQuiz');else if(action==='info')setScreen('localInfo');else if(action==='zoom')openLocalZoom(localCurrent());});
+ $$('[data-local-choice]',root).forEach(button=>button.onclick=()=>chooseLocal(Number(button.dataset.localChoice)));
+ if(state.screen==='localSummary'){const replay=$('[data-local-action="replay"]',root);if(replay)replay.onclick=()=>{const region=state.localSession?.region;state.localSession=null;startLocal(region);};}
+}
 function appendLocalPreview(main){
- const section=document.createElement('section');section.className='local-preview';section.setAttribute('aria-label','Local preview');
- section.innerHTML=`<div class="local-preview-heading"><h2>Local</h2><span>COMING SOON</span></div><div class="local-city-card"><div class="local-city-banner"><img class="local-city-photo" src="${SEOUL_LOCAL_PHOTO}" alt="" aria-hidden="true"><span class="local-city-kicker">CHAPTER 01 · SEOUL</span><div class="local-city-title"><strong>Seoul</strong><span>서울</span></div><p>Explore the city through its neighborhood signs.</p></div><div class="local-place-grid"><div class="local-place"><span class="local-place-number">01</span><strong>Myeongdong</strong><small>명동 · Shopping &amp; food</small></div><div class="local-place"><span class="local-place-number">02</span><strong>Hongdae</strong><small>홍대 · Youth &amp; culture</small></div><div class="local-place"><span class="local-place-number">03</span><strong>Insadong</strong><small>인사동 · Arts &amp; tradition</small></div><div class="local-place"><span class="local-place-number">04</span><strong>Seongsu</strong><small>성수 · Cafés &amp; makers</small></div></div></div><p class="local-preview-note">Neighborhood quizzes are being prepared.</p>`;
+ const section=document.createElement('section');section.className='local-preview';section.setAttribute('aria-label','Local Seoul neighborhoods');
+ const places=localRegions.map((region,index)=>`<button type="button" class="local-place" data-local-region="${region.id}" aria-label="${region.title}, ${localCards(region.id).length} sign quizzes"><span class="local-place-number">0${index+1} <span>${localCards(region.id).length} SIGNS</span></span><strong>${region.title}</strong><small>${region.ko} · ${region.description}</small></button>`).join('');
+ section.innerHTML=`<div class="local-preview-heading"><h2>Local</h2><span>${LOCAL_SIGNS.length} REAL SIGNS</span></div><div class="local-city-card"><div class="local-city-banner"><img class="local-city-photo" src="${SEOUL_LOCAL_PHOTO}" alt="" aria-hidden="true"><span class="local-city-kicker">CHAPTER 01 · SEOUL</span><div class="local-city-title"><strong>Seoul</strong><span>서울</span></div><p>Read real shop signs across four neighborhoods.</p></div><div class="local-place-grid">${places}</div></div><p class="local-preview-note">Choose a neighborhood to start a photo quiz.</p>`;
+ $$('[data-local-region]',section).forEach(button=>button.onclick=()=>startLocal(button.dataset.localRegion));
  main.append(section);
 }
 function fit(){const scale=Math.min(1,(innerWidth-28)/430,(innerHeight-28)/900);document.documentElement.style.setProperty('--scale',String(Math.max(.25,scale)));}
@@ -259,16 +308,16 @@ function hydrateSettings(root){
 function activateRow(row,fn){row.tabIndex=0;row.setAttribute('role','button');row.onclick=fn;row.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn();}};}
 function summaryHTML(){const choices=state.session?.choices||[],practice=choices.filter(c=>c.status==='practice').length,known=choices.length-practice;return `<section class="summary-page"><div class="summary-icon">✓</div><h1>A little more Korea,<br>understood.</h1><p>You studied ${choices.length} real-world signs.<br>Practice signs return tomorrow.</p><div class="summary-stats"><div><strong>${practice}</strong><span>Review again</span></div><div><strong>${known}</strong><span>I know this</span></div></div><div class="summary-buttons"><button data-action="undo" ${state.undo?'':'disabled'}>↶ Undo last choice</button><button data-action="home">Back to Learn</button></div></section>`;}
 function render(){
- const app=$('#app'),screen=state.screen==='summary'?'summary':state.screen in SCREENS?state.screen:'home';
- app.innerHTML=`<div class="screen-slot" data-screen="${screen}">${screen==='summary'?summaryHTML():SCREENS[screen]}</div>`;
+ const app=$('#app'),localScreens={localQuiz:localQuizHTML,localInfo:localInfoHTML,localSummary:localSummaryHTML},screen=state.screen==='summary'?'summary':state.screen in localScreens?state.screen:state.screen in SCREENS?state.screen:'home';
+ app.innerHTML=`<div class="screen-slot" data-screen="${screen}">${screen==='summary'?summaryHTML():screen in localScreens?localScreens[screen]():SCREENS[screen]}</div>`;
  const root=$('.screen-slot');
  if(['home','signs','settings'].includes(screen)){const mainNav=$$('nav',root).find(n=>n.textContent.includes('My Signs')&&n.textContent.includes('Settings'));const navWrap=mainNav?.closest('.fixed');if(navWrap){navWrap.classList.add('app-bottom-nav-wrap');mainNav.classList.add('app-bottom-nav');$$(':scope > a, :scope > button',mainNav).forEach(tab=>tab.classList.add('app-bottom-tab'));root.append(navWrap);}}
- if(screen==='intro')hydrateIntro(root);else if(screen==='tutorial')hydrateTutorial(root);else if(screen==='home')hydrateHome(root);else if(screen==='swipe')hydrateSwipe(root);else if(screen==='answer')hydrateAnswer(root);else if(screen==='signs')hydrateSigns(root);else if(screen==='settings')hydrateSettings(root);
+ if(screen==='intro')hydrateIntro(root);else if(screen==='tutorial')hydrateTutorial(root);else if(screen==='home')hydrateHome(root);else if(screen==='swipe')hydrateSwipe(root);else if(screen==='answer')hydrateAnswer(root);else if(screen==='signs')hydrateSigns(root);else if(screen==='settings')hydrateSettings(root);else if(screen in localScreens)hydrateLocal(root);
  root.querySelectorAll('[data-action="home"]').forEach(b=>b.onclick=()=>setScreen('home'));root.querySelectorAll('[data-action="undo"]').forEach(b=>b.onclick=undo);
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){back();return;}if(state.screen==='swipe'&&e.key==='ArrowLeft'){e.preventDefault();slideCard(-1,()=>classify('practice'));}else if(state.screen==='swipe'&&e.key==='ArrowRight'){e.preventDefault();if(state.session?.index>0)slideCard(1,previousCard,sign(state.session.ids[state.session.index-1]));}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAudio();});
 window.addEventListener('resize',fit);
-window.SignSwipePreview={getState:()=>clone(state),getScreen:()=>state.screen,signs:SIGNS.map(s=>({id:s.id,text:s.text,meaning:s.meaning,deck:s.deck})),storageKey:KEY};
+window.SignSwipePreview={getState:()=>clone(state),getScreen:()=>state.screen,signs:SIGNS.map(s=>({id:s.id,text:s.text,meaning:s.meaning,deck:s.deck})),localSigns:LOCAL_SIGNS.map(s=>({id:s.id,region:s.region,store_name:s.store_name,answer:s.answer})),storageKey:KEY};
 fit();render();showLaunchSplash();
 })();
