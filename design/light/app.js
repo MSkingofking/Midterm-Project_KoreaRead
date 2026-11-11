@@ -108,6 +108,11 @@ function purchaseDialog(id){
 }
 function walletDialog(){dialog('Demo credits',`Balance: ${state.credits} credits. Paid themes cost 10 credits each. This prototype uses demo credits and never charges you.`,'Add 50 demo credits',()=>{state.credits+=50;persist();render();toast('50 demo credits added.');});}
 function reset(){dialog('Reset progress?','This removes your learning choices and review schedule. Unlocked themes and credits remain available.','Reset',()=>{state.progress={};state.session=null;state.undo=null;state.screen='home';persist();render();toast('Learning progress reset.');});}
+function appendLocalPreview(main){
+ const section=document.createElement('section');section.className='local-preview';section.setAttribute('aria-label','Local preview');
+ section.innerHTML=`<div class="local-preview-heading"><h2>Local</h2><span>COMING SOON</span></div><div class="local-city-card"><div class="local-city-banner"><span class="local-city-kicker">CHAPTER 01 · SEOUL</span><div class="local-city-title"><strong>Seoul</strong><span>서울</span></div><p>Explore the city through its neighborhood signs.</p></div><div class="local-place-grid"><div class="local-place"><span class="local-place-number">01</span><strong>Myeongdong</strong><small>명동 · Shopping &amp; food</small></div><div class="local-place"><span class="local-place-number">02</span><strong>Hongdae</strong><small>홍대 · Youth &amp; culture</small></div><div class="local-place"><span class="local-place-number">03</span><strong>Insadong</strong><small>인사동 · Arts &amp; tradition</small></div><div class="local-place"><span class="local-place-number">04</span><strong>Seongsu</strong><small>성수 · Cafés &amp; makers</small></div></div></div><p class="local-preview-note">Neighborhood quizzes are being prepared.</p>`;
+ main.append(section);
+}
 function fit(){const scale=Math.min(1,(innerWidth-28)/430,(innerHeight-28)/900);document.documentElement.style.setProperty('--scale',String(Math.max(.25,scale)));}
 function showLaunchSplash(){const splash=$('#launch-splash');if(!splash)return;setTimeout(()=>{splash.classList.add('leaving');setTimeout(()=>splash.remove(),360);},1250);}
 function setText(root,selector,text){const el=$(selector,root);if(el)el.textContent=text;return el;}
@@ -154,6 +159,7 @@ function hydrateHome(root){
   const icon=card.lastElementChild;if(icon?.classList?.contains('material-symbols-outlined'))icon.textContent=unlocked?'chevron_right':'lock';
   card.onclick=()=>start(deck.id);card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();start(deck.id);}};list.append(card);
  }
+ appendLocalPreview(main);
 }
 function swipePhotoFocus(root,item){const card=$('#flashcard',root),image=$('#flashcard>img',root);if(!image||!card)return;image.src=photoFor(item);image.alt=`Korean sign scene: ${item.text}`;image.draggable=false;image.style.objectPosition='50% 30%';card.dataset.deck=item.deck;}
 function setSwipePreview(root,item){
