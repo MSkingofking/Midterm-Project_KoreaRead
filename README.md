@@ -77,7 +77,6 @@ KoreaRead는 외국인 관광객과 한국어 학습자를 대상으로 실제 �
 | UI Prototype | HTML, CSS, JavaScript |
 | Build System | Gradle Kotlin DSL |
 | Testing | JVM Unit Test, Android Instrumentation Test |
-| CI | GitHub Actions |
 | Version Control | Git, GitHub |
 
 ## 시스템 구성
@@ -106,7 +105,6 @@ Midterm-Project_KoreaRead/
 ├── docs/
 ├── gradle/
 ├── scripts/
-├── .github/
 ├── build.gradle.kts
 ├── settings.gradle.kts
 └── README.md
@@ -119,7 +117,6 @@ Midterm-Project_KoreaRead/
 | design | UI/UX 프로토타입 및 콘텐츠 리소스 |
 | docs | 요구사항 정의서, 설계서 및 검증 문서 |
 | scripts | 콘텐츠 생성 및 빌드 자동화 |
-| .github | GitHub Actions CI 설정 |
 
 ## 실행 환경
 
