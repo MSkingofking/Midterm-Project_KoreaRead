@@ -1,7 +1,7 @@
 # KoreaRead (간판한국어)
 
 
-<img width="199" height="163" alt="image-Photoroom" src="https://github.com/user-attachments/assets/ac8dce44-2bd7-4d73-9f10-f0268b668062" />
+<img width="100" height="82" alt="스크린샷 2026-12-16 000544" src="https://github.com/user-attachments/assets/6ffb9a8e-49f6-4963-94c5-5bd5f47271af" />
 
 
 **실제 한국의 간판을 활용한 외국인 대상 한국어 학습 애플리케이션**
